@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astraj - Empowering GB's Tech Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');
+
+        * {
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Sora', sans-serif;
+        }
+
+        /* Theme Variables */
+        body.light {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --nav-bg: rgba(248, 250, 252, 0.8);
+            --card-shadow: rgba(0, 0, 0, 0.04);
+        }
+
+        body.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --nav-bg: rgba(15, 23, 42, 0.8);
+            --card-shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Color Themes */
+        body.theme-blue { --accent: #3b82f6; --accent-hover: #2563eb; --accent-light: rgba(59, 130, 246, 0.1); }
+        body.theme-purple { --accent: #8b5cf6; --accent-hover: #7c3aed; --accent-light: rgba(139, 92, 246, 0.1); }
+        body.theme-green { --accent: #10b981; --accent-hover: #059669; --accent-light: rgba(16, 185, 129, 0.1); }
+        body.theme-orange { --accent: #f97316; --accent-hover: #ea580c; --accent-light: rgba(249, 115, 22, 0.1); }
+        body.theme-pink { --accent: #ec4899; --accent-hover: #db2777; --accent-light: rgba(236, 72, 153, 0.1); }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .nav-blur {
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 24px var(--card-shadow);
+            transform: translateY(-2px);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 8px 24px var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent);
+        }
+
+        .accent-color {
+            color: var(--accent);
+        }
+
+        .accent-bg {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* Theme Controls */
+        .theme-controls {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 100;
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--card-shadow);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 22px;
+            background: var(--bg-tertiary);
+            border-radius: 11px;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle-slider {
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        body.light .theme-toggle-slider {
+            transform: translateX(18px);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .color-option {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.15);
+        }
+
+        .color-option.active {
+            border-color: var(--text-primary);
+            box-shadow: 0 0 0 2px var(--bg-secondary);
+        }
+
+        .color-blue { background: #3b82f6; }
+        .color-purple { background: #8b5cf6; }
+        .color-green { background: #10b981; }
+        .color-orange { background: #f97316; }
+        .color-pink { background: #ec4899; }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .section-gradient {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+        }
+
+        input, textarea, select {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--card-shadow);
+        }
+
+        @media (max-width: 768px) {
+            .theme-controls {
+                padding: 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body class="light theme-blue">
+    <!-- Theme Controls -->
+    <div class="theme-controls">
+        <div class="theme-toggle" onclick="toggleMode()" title="Toggle Light/Dark Mode">
+            <div class="theme-toggle-slider"></div>
+        </div>
+        <div class="color-picker">
+            <div class="color-option color-blue active" onclick="changeTheme('blue')" title="Blue"></div>
+            <div class="color-option color-purple" onclick="changeTheme('purple')" title="Purple"></div>
+            <div class="color-option color-green" onclick="changeTheme('green')" title="Green"></div>
+            <div class="color-option color-orange" onclick="changeTheme('orange')" title="Orange"></div>
+            <div class="color-option color-pink" onclick="changeTheme('pink')" title="Pink"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 nav-blur">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-xl font-bold gradient-text">Astraj</div>
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="./index.html"  style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Home 1</a>
+                    <a href="./index2.html"  style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Home 2</a>
+                    <a href="./index3.html"  style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Home 3</a>
+                    <a href="#about" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">About</a>
+                    <a href="#services" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Programs</a>
+                    <a href="#products" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Products</a>
+                    <a href="#opportunities" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Careers</a>
+                    <a href="#contact" class="btn-primary px-6 py-2 rounded-lg text-sm font-medium">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="pt-20 pb-16 hero-gradient">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-3xl fade-in">
+                <div class="inline-block mb-6 px-4 py-2 accent-bg rounded-full text-sm font-medium">
+                    Transforming Education in Gilgit-Baltistan
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Build the Future with <span class="gradient-text">Technology</span>
+                </h1>
+                <p class="text-xl mb-8 leading-relaxed" style="color: var(--text-secondary);">
+                    Empowering Gilgit-Baltistan's next generation of tech leaders through world-class education, hands-on training, and real career opportunities in the digital economy.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#services" class="btn-primary px-8 py-3 rounded-lg font-medium">Start Learning</a>
+                    <a href="#opportunities" class="btn-secondary px-8 py-3 rounded-lg font-medium">Explore Careers</a>
+                </div>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+                <div class="stat-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold accent-color mb-2">500+</div>
+                    <div class="text-sm" style="color: var(--text-secondary);">Students Trained</div>
+                </div>
+                <div class="stat-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold accent-color mb-2">95%</div>
+                    <div class="text-sm" style="color: var(--text-secondary);">Job Placement</div>
+                </div>
+                <div class="stat-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold accent-color mb-2">50+</div>
+                    <div class="text-sm" style="color: var(--text-secondary);">Partner Companies</div>
+                </div>
+                <div class="stat-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold accent-color mb-2">4.9/5</div>
+                    <div class="text-sm" style="color: var(--text-secondary);">Student Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16">
+                <span class="text-sm font-semibold uppercase tracking-wider accent-color">Who We Are</span>
+                <h2 class="text-4xl font-bold mt-4">About Astraj</h2>
+                <p class="mt-4 text-lg max-w-3xl" style="color: var(--text-secondary);">
+                    Founded with a vision to bridge the digital divide in Gilgit-Baltistan, Astraj has become the region's premier technology education institute. We combine industry expertise with practical training to prepare students for the global tech workforce.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card p-8 rounded-xl">
+                    <div class="w-12 h-12 gradient-bg rounded-lg mb-6 flex items-center justify-center text-white text-xl">⚡</div>
+                    <h3 class="text-xl font-bold mb-3">Our Mission</h3>
+                    <p style="color: var(--text-secondary);" class="leading-relaxed">To strengthen and develop the IT industry in Gilgit-Baltistan through comprehensive, world-class education that meets international standards and creates sustainable career pathways.</p>
+                </div>
+
+                <div class="card p-8 rounded-xl">
+                    <div class="w-12 h-12 gradient-bg rounded-lg mb-6 flex items-center justify-center text-white text-xl">👁️</div>
+                    <h3 class="text-xl font-bold mb-3">Our Vision</h3>
+                    <p style="color: var(--text-secondary);" class="leading-relaxed">To transform Gilgit-Baltistan into a recognized hub of technological excellence, where local talent competes globally and contributes to Pakistan's digital transformation.</p>
+                </div>
+
+                <div class="card p-8 rounded-xl">
+                    <div class="w-12 h-12 gradient-bg rounded-lg mb-6 flex items-center justify-center text-white text-xl">💡</div>
+                    <h3 class="text-xl font-bold mb-3">Our Values</h3>
+                    <p style="color: var(--text-secondary);" class="leading-relaxed">Excellence in education, innovation in teaching methods, integrity in operations, community-driven growth, and unwavering commitment to student success.</p>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">👨‍🏫</div>
+                    <div>
+                        <h4 class="font-bold mb-2">Expert Instructors</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Learn from professionals with 10+ years of industry experience</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">🏗️</div>
+                    <div>
+                        <h4 class="font-bold mb-2">Real Projects</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Work on actual client projects and build your portfolio</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">🎓</div>
+                    <div>
+                        <h4 class="font-bold mb-2">Certified Programs</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Industry-recognized certifications upon completion</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">👥</div>
+                    <div>
+                        <h4 class="font-bold mb-2">Small Batches</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Maximum 20 students per batch for personalized attention</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">💻</div>
+                    <div>
+                        <h4 class="font-bold mb-2">Modern Facilities</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">State-of-the-art computer labs with latest software</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">🤝</div>
+                    <div>
+                        <h4 class="font-bold mb-2">Mentorship</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">One-on-one guidance throughout your learning journey</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 section-gradient">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-semibold uppercase tracking-wider accent-color">What We Teach</span>
+                <h2 class="text-4xl font-bold mt-4">Our Programs</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    Industry-aligned curriculum designed by experts, delivered through hands-on projects and real-world applications. Each program includes certification and job placement support.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-8 rounded-xl">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="text-4xl">💻</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Full-Stack Web Development</h3>
+                            <div class="text-sm accent-color font-semibold mb-3">6 MONTHS • INTERMEDIATE LEVEL</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary);" class="mb-4 leading-relaxed">Master modern web development with React, Next.js, Node.js, and TypeScript. Build production-ready applications with databases, authentication, and cloud deployment.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">React</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Next.js</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Node.js</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">TypeScript</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">MongoDB</span>
+                    </div>
+                    <div class="text-sm" style="color: var(--text-secondary);">
+                        ✓ 20+ Real Projects • ✓ Portfolio Building • ✓ Job Assistance
+                    </div>
+                </div>
+
+                <div class="card p-8 rounded-xl">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="text-4xl">📱</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Mobile App Development</h3>
+                            <div class="text-sm accent-color font-semibold mb-3">5 MONTHS • INTERMEDIATE LEVEL</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary);" class="mb-4 leading-relaxed">Create stunning native and cross-platform mobile applications for iOS and Android using Flutter and React Native. Publish apps to both app stores.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Flutter</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">React Native</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Firebase</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Swift</span>
+                    </div>
+                    <div class="text-sm" style="color: var(--text-secondary);">
+                        ✓ iOS & Android • ✓ App Store Publishing • ✓ Portfolio Apps
+                    </div>
+                </div>
+
+                <div class="card p-8 rounded-xl">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="text-4xl">🤖</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Data Science & AI</h3>
+                            <div class="text-sm accent-color font-semibold mb-3">6 MONTHS • ADVANCED LEVEL</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary);" class="mb-4 leading-relaxed">Master machine learning, deep learning, and data analytics with Python. Build predictive models, recommendation systems, and deploy ML applications to production.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Python</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">TensorFlow</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">PyTorch</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Pandas</span>
+                    </div>
+                    <div class="text-sm" style="color: var(--text-secondary);">
+                        ✓ ML Models • ✓ Data Visualization • ✓ Kaggle Projects
+                    </div>
+                </div>
+
+                <div class="card p-8 rounded-xl">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="text-4xl">🎨</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">UI/UX Design</h3>
+                            <div class="text-sm accent-color font-semibold mb-3">4 MONTHS • BEGINNER TO INTERMEDIATE</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary);" class="mb-4 leading-relaxed">Design exceptional user experiences with professional tools like Figma and Adobe XD. Learn design thinking, user research, wireframing, and prototyping.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Figma</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Adobe XD</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Prototyping</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Research</span>
+                    </div>
+                    <div class="text-sm" style="color: var(--text-secondary);">
+                        ✓ Design Portfolio • ✓ Client Projects • ✓ Industry Tools
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16">
+                <span class="text-sm font-semibold uppercase tracking-wider accent-color">Innovation</span>
+                <h2 class="text-4xl font-bold mt-4">Our Products</h2>
+                <p class="mt-4 text-lg max-w-3xl" style="color: var(--text-secondary);">
+                    Real-world software solutions developed by our team to serve local businesses and educational institutions across Gilgit-Baltistan.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-10 rounded-xl">
+                    <div class="w-12 h-12 gradient-bg rounded-lg mb-6 flex items-center justify-center text-white text-xl">💼</div>
+                    <h3 class="text-2xl font-bold mb-4">Business Management Suite</h3>
+                    <p style="color: var(--text-secondary);" class="mb-6 leading-relaxed">A comprehensive ERP solution specifically designed for small and medium businesses in Gilgit-Baltistan. Features include inventory management, accounting, customer relationship management, sales tracking, and detailed analytics dashboards.</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Cloud-based architecture for remote access</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Real-time inventory and sales tracking</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Automated financial reporting</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Multi-user with role-based permissions</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Laravel</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Vue.js</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">MySQL</span>
+                    </div>
+                </div>
+
+                <div class="card p-10 rounded-xl">
+                    <div class="w-12 h-12 gradient-bg rounded-lg mb-6 flex items-center justify-center text-white text-xl">📚</div>
+                    <h3 class="text-2xl font-bold mb-4">Learning Management Platform</h3>
+                    <p style="color: var(--text-secondary);" class="mb-6 leading-relaxed">An advanced e-learning platform connecting students across Gilgit-Baltistan with interactive courses, live sessions, automated assessments, progress tracking, and industry-recognized digital certifications.</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Interactive video lessons and live classes</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Automated assessments and grading</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Mobile-first responsive design</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="accent-color">✓</div>
+                            <span class="text-sm">Digital certificate generation</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">React</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">Node.js</span>
+                        <span class="accent-bg px-3 py-1 rounded-full text-xs font-medium">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opportunities -->
+    <section id="opportunities" class="py-20 section-gradient">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-semibold uppercase tracking-wider accent-color">Grow With Us</span>
+                <h2 class="text-4xl font-bold mt-4">Career Opportunities</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    From comprehensive training to job placement, we support you at every step. Our dedicated career services ensure you're not just trained, but employed.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="card p-10 rounded-xl">
+                    <div class="text-4xl mb-6">🎓</div>
+                    <h3 class="text-2xl font-bold mb-4">Internship Programs</h3>
+                    <p style="color: var(--text-secondary);" class="mb-6 leading-relaxed">Gain hands-on experience through our structured internship programs. Work on live projects, collaborate with teams, and get paid while you learn with our industry partners.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>3-6 month paid internship programs with competitive stipends</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Work on live production projects with real clients</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Industry-recognized completion certification</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>70% of interns receive full-time job offers</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card p-10 rounded-xl">
+                    <div class="text-4xl mb-6">💼</div>
+                    <h3 class="text-2xl font-bold mb-4">Job Placement Services</h3>
+                    <p style="color: var(--text-secondary);" class="mb-6 leading-relaxed">Our dedicated placement team works with 50+ partner companies to match you with the right opportunities. Get interview calls within weeks of graduation.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Direct hiring opportunities with top companies</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Professional resume building and portfolio review</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Mock interviews and technical assessment preparation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 accent-color mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Remote work opportunities across Pakistan</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-8 text-center">Success Stories</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center gap-1 mb-4 text-yellow-500">
+                            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                        </div>
+                        <p style="color: var(--text-secondary);" class="mb-4 italic leading-relaxed">"Astraj transformed my career. Within 2 months of graduation, I landed a remote job at a tech company in Islamabad. The instructors and career support were exceptional."</p>
+                        <div class="font-bold">Ahmad Khan</div>
+                        <div class="text-sm" style="color: var(--text-secondary);">Full-Stack Developer</div>
+                    </div>
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center gap-1 mb-4 text-yellow-500">
+                            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                        </div>
+                        <p style="color: var(--text-secondary);" class="mb-4 italic leading-relaxed">"The data science program opened doors I never thought possible. The hands-on projects and mentorship prepared me perfectly for my current role in analytics."</p>
+                        <div class="font-bold">Fatima Aziz</div>
+                        <div class="text-sm" style="color: var(--text-secondary);">Data Analyst</div>
+                    </div>
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex items-center gap-1 mb-4 text-yellow-500">
+                            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                        </div>
+                        <p style="color: var(--text-secondary);" class="mb-4 italic leading-relaxed">"The portfolio I built during the UI/UX program was crucial in securing my position. Astraj's approach to practical learning is what sets it apart."</p>
+                        <div class="font-bold">Sarah Malik</div>
+                        <div class="text-sm" style="color: var(--text-secondary);">UI/UX Designer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="#contact" class="btn-primary px-10 py-4 rounded-lg font-medium inline-block">Start Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-semibold uppercase tracking-wider accent-color">Get In Touch</span>
+                <h2 class="text-4xl font-bold mt-4">Contact Us</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                    Have questions? We're here to help. Reach out to us and we'll respond within 24 hours.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div class="card p-6 rounded-xl flex items-start space-x-4">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center text-white flex-shrink-0">📍</div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">Location</h3>
+                            <p style="color: var(--text-secondary);">Jutial Road, Gilgit<br>Gilgit-Baltistan, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl flex items-start space-x-4">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center text-white flex-shrink-0">✉️</div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">Email</h3>
+                            <p style="color: var(--text-secondary);">info@astraj.com<br>admissions@astraj.com<br>careers@astraj.com</p>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-xl flex items-start space-x-4">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center text-white flex-shrink-0">📞</div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">Phone</h3>
+                            <p style="color: var(--text-secondary);">+92 XXX XXXXXXX<br>+92 XXX XXXXXXX<br>Mon - Sat, 9 AM - 6 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-8 rounded-xl">
+                    <form class="space-y-5" onsubmit="handleSubmit(event)">
+                        <input type="text" placeholder="Your Name" required class="w-full rounded-lg px-4 py-3 focus:outline-none">
+                        <input type="email" placeholder="Your Email" required class="w-full rounded-lg px-4 py-3 focus:outline-none">
+                        <input type="tel" placeholder="Your Phone" class="w-full rounded-lg px-4 py-3 focus:outline-none">
+                        <select class="w-full rounded-lg px-4 py-3 focus:outline-none">
+                            <option>I'm interested in...</option>
+                            <option>Web Development</option>
+                            <option>Mobile Development</option>
+                            <option>Data Science</option>
+                            <option>UI/UX Design</option>
+                            <option>Internship</option>
+                            <option>Job Placement</option>
+                        </select>
+                        <textarea placeholder="Your Message" rows="4" required class="w-full rounded-lg px-4 py-3 focus:outline-none resize-none"></textarea>
+                        <button type="submit" class="w-full btn-primary px-6 py-3 rounded-lg font-medium">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12" style="border-top: 1px solid var(--border-color);">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-3 gradient-text">Astraj</h3>
+                    <p style="color: var(--text-secondary);" class="text-sm leading-relaxed">Empowering Gilgit-Baltistan's tech future through world-class education and career opportunities.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">About Us</a></li>
+                        <li><a href="#services" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Programs</a></li>
+                        <li><a href="#products" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Products</a></li>
+                        <li><a href="#opportunities" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Programs</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+                        <li>Web Development</li>
+                        <li>Mobile Development</li>
+                        <li>Data Science & AI</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Follow Us</h4>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center hover:opacity-80 transition" style="border: 1px solid var(--border-color); color: var(--text-secondary);">F</a>
+                        <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center hover:opacity-80 transition" style="border: 1px solid var(--border-color); color: var(--text-secondary);">T</a>
+                        <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center hover:opacity-80 transition" style="border: 1px solid var(--border-color); color: var(--text-secondary);">L</a>
+                        <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center hover:opacity-80 transition" style="border: 1px solid var(--border-color); color: var(--text-secondary);">I</a>
+                    </div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--border-color);" class="pt-8 text-center">
+                <p style="color: var(--text-secondary);" class="text-sm">&copy; 2025 Astraj. All rights reserved. Crafted with ❤️ in Gilgit-Baltistan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! We will get back to you within 24 hours.');
+            e.target.reset();
+        }
+
+        function toggleMode() {
+            const body = document.body;
+            if (body.classList.contains('light')) {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                localStorage.setItem('mode', 'dark');
+            } else {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                localStorage.setItem('mode', 'light');
+            }
+        }
+
+        function changeTheme(theme) {
+            const body = document.body;
+            body.className = body.className.split(' ').filter(c => !c.startsWith('theme-')).join(' ');
+            body.classList.add(`theme-${theme}`);
+            localStorage.setItem('theme', theme);
+            
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            document.querySelector(`.color-${theme}`).classList.add('active');
+        }
+
+        // Load saved preferences
+        const savedMode = localStorage.getItem('mode') || 'light';
+        const savedTheme = localStorage.getItem('theme') || 'blue';
+        document.body.classList.add(savedMode, `theme-${savedTheme}`);
+        document.querySelector(`.color-${savedTheme}`)?.classList.add('active');
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
