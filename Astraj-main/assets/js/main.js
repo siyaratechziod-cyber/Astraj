@@ -57,3 +57,14 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* Pause SVG (SMIL) motion for visitors who prefer reduced motion */
+(function () {
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("svg.topo").forEach(function (svg) {
+    if (svg.pauseAnimations) {
+      svg.pauseAnimations();
+      svg.setCurrentTime(0);
+    }
+  });
+})();

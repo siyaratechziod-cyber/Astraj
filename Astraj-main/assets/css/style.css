@@ -867,3 +867,175 @@ svg {
 .bento .program-list a {
   flex: 1;
 }
+
+/* ==========================================================================
+   Hero visual: animated topographic peak
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-grid h1 {
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+}
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at center, var(--line-strong) 1px, transparent 1.2px) 0 0 / 20px 20px,
+    var(--surface);
+  overflow: hidden;
+}
+
+.hero-visual::after {
+  /* soft fade so the dot pattern disappears toward the edges */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, transparent 35%, var(--surface) 85%);
+  pointer-events: none;
+}
+
+.topo {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  z-index: 1;
+  overflow: visible;
+}
+
+.topo .ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform-box: view-box;
+  transform-origin: 200px 188px;
+  animation:
+    topo-draw 1.8s var(--ease) forwards,
+    topo-breathe 7s ease-in-out infinite;
+}
+
+.topo .r1 { opacity: 0.9;  animation-delay: 0s, 1.8s; }
+.topo .r2 { opacity: 0.75; animation-delay: 0.12s, 2.1s; }
+.topo .r3 { opacity: 0.6;  animation-delay: 0.24s, 2.4s; }
+.topo .r4 { opacity: 0.48; animation-delay: 0.36s, 2.7s; }
+.topo .r5 { opacity: 0.36; animation-delay: 0.48s, 3s; }
+.topo .r6 { opacity: 0.26; animation-delay: 0.6s, 3.3s; }
+.topo .r7 { opacity: 0.16; animation-delay: 0.72s, 3.6s; }
+
+@keyframes topo-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes topo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+.topo .traveller {
+  fill: var(--ink);
+  opacity: 0;
+  animation: fade-in 0.6s ease 1.6s forwards;
+}
+
+.topo .traveller.alt {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.topo .summit {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.topo .summit-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: summit-pulse 2.4s ease-out infinite;
+}
+
+@keyframes summit-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+.topo-tag,
+.topo-caption {
+  position: absolute;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.topo-tag {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  opacity: 0;
+  animation:
+    fade-in 0.6s ease forwards,
+    tag-float 6s ease-in-out infinite;
+}
+
+.topo-tag.t1 { top: 12%; left: 10%; animation-delay: 1.2s, 0s; }
+.topo-tag.t2 { top: 22%; right: 8%;  animation-delay: 1.4s, -1.5s; }
+.topo-tag.t3 { bottom: 20%; left: 7%; animation-delay: 1.6s, -3s; }
+.topo-tag.t4 { bottom: 12%; right: 12%; animation-delay: 1.8s, -4.5s; }
+
+@keyframes tag-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+.topo-caption {
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero-visual {
+    justify-self: center;
+    max-width: 440px;
+  }
+}
+
+/* Reduced motion: show everything in its final state */
+@media (prefers-reduced-motion: reduce) {
+  .topo .ring { stroke-dashoffset: 0; }
+  .topo .traveller,
+  .topo-tag { opacity: 1; }
+  .topo .summit-pulse { display: none; }
+}
