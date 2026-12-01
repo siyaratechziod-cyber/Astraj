@@ -9,10 +9,10 @@ The new design must differ from the three earlier homepages (now in `old-designs
 
 | Item | Decision |
 |------|----------|
-| Feel | Warm, editorial, rooted in Gilgit-Baltistan (Karakoram peaks, apricot accent) |
-| Colours | Paper `#F5F2EA`, ink `#10201D`, glacier teal `#0E7C6B`, apricot `#F2A541`, plus a dark mode |
-| Fonts | Bricolage Grotesque (headings), Manrope (body) |
-| Layout | Left-aligned hero, bento grids, large type, generous spacing |
+| Feel | Minimal and product-grade: neutral monochrome, one accent colour, lots of white space |
+| Colours | Light `#FAFAFA` / ink `#0A0A0A`, dark `#0A0A0A` / `#F5F5F5`, lime accent `#C8F135` used sparingly |
+| Fonts | Geist (text and headings), Geist Mono (small labels) |
+| Layout | Very large two-tone headlines, faint grid background, bento cards with 1px borders, outlined wordmark in the footer |
 | Navigation | One **Home** link plus About, Programs, Products, Careers, and a Contact button |
 | Tech | Plain HTML, one shared CSS file and one JS file, no build step, no Tailwind CDN |
 
