@@ -1,0 +1,87 @@
+# Astraj Website Redesign Plan (1 month, front end only)
+
+## Goal
+
+Redesign the Astraj website with a modern look while keeping the existing content.
+The new design must differ from the three earlier homepages (now in `old-designs/`).
+
+## Design direction
+
+| Item | Decision |
+|------|----------|
+| Feel | Warm, editorial, rooted in Gilgit-Baltistan (Karakoram peaks, apricot accent) |
+| Colours | Paper `#F5F2EA`, ink `#10201D`, glacier teal `#0E7C6B`, apricot `#F2A541`, plus a dark mode |
+| Fonts | Bricolage Grotesque (headings), Manrope (body) |
+| Layout | Left-aligned hero, bento grids, large type, generous spacing |
+| Navigation | One **Home** link plus About, Programs, Products, Careers, and a Contact button |
+| Tech | Plain HTML, one shared CSS file and one JS file, no build step, no Tailwind CDN |
+
+## Site structure
+
+```
+index.html       Home
+about.html       About Astraj
+programs.html    Programs (courses)
+products.html    Products
+careers.html     Careers (internships, placement, success stories)
+contact.html     Contact
+assets/css/style.css
+assets/js/main.js
+old-designs/     Home 1, 2, 3 kept for reference only
+```
+
+## Daily plan
+
+Each day ends with one commit and a push to GitHub.
+
+### Week 1: foundation and Home page
+| Day | Task |
+|-----|------|
+| 1 | Archive old designs, folder structure, design system (colours, fonts, buttons), header with single Home link, mobile menu, dark mode, footer, Home hero with stats, starter pages |
+| 2 | Home: "Who we are" intro and mission, vision and values preview |
+| 3 | Home: programs preview (4 cards) |
+| 4 | Home: products preview and "Why choose Astraj" bento grid |
+| 5 | Home: success stories and closing call-to-action band |
+| 6 | Home: mobile and tablet pass, spacing and type fixes |
+
+### Week 2: About and Programs
+| Day | Task |
+|-----|------|
+| 7 | About: page hero, story, mission, vision, values |
+| 8 | About: "Why choose us" (6 features), numbers, call to action |
+| 9 | Programs: page hero and level filter (all, beginner, intermediate, advanced) |
+| 10 | Programs: detailed program cards (duration, level, tools, outcomes) |
+| 11 | Programs: side-by-side comparison table |
+| 12 | Programs: enrolment call to action, mobile pass |
+
+### Week 3: Products, Careers, Contact
+| Day | Task |
+|-----|------|
+| 13 | Products: page hero and Business Management Suite showcase |
+| 14 | Products: Learning Management Platform showcase and tech stack |
+| 15 | Careers: page hero, internship programs, job placement services |
+| 16 | Careers: "Train, intern, get placed" step timeline |
+| 17 | Careers: success stories carousel |
+| 18 | Contact: info cards, form with validation and "interested in" dropdown |
+
+### Week 4: polish and handover
+| Day | Task |
+|-----|------|
+| 19 | Scroll reveal animations and hover states (respecting reduced motion) |
+| 20 | Accessibility pass: contrast, keyboard, focus, labels |
+| 21 | SEO and performance: meta and social tags, favicon, image and font loading |
+| 22 | Cross-browser and device testing, fixes |
+| 23 | 404 page, proofreading, consistency check |
+| 24 | Buffer for supervisor feedback |
+| 25 | Final review, README, handover |
+
+## Items to confirm with Astraj
+
+- Real phone numbers (currently `+92 XXX XXXXXXX`)
+- Social media links (currently `#`)
+- Stats (500+ students, 95% placement, 50+ partners, 4.9/5) and testimonial names before going live
+- Logo file, if one exists
+
+## Progress log
+
+- Day 1: done (see commit)
