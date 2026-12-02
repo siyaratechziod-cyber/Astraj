@@ -85,3 +85,4 @@ Each day ends with one commit and a push to GitHub.
 ## Progress log
 
 - Day 1: done (see commit)
+- Day 2: done. Home "Who we are" section with mission, vision and values

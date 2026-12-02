@@ -56,6 +56,17 @@
   <main id="main">
     <!-- ============ Hero ============ -->
     <section class="hero grid-bg" aria-labelledby="hero-title">
+      <!-- Animated background: aurora glow, grid beams, cursor spotlight (decorative) -->
+      <div class="hero-bg" aria-hidden="true">
+        <span class="aurora a1"></span>
+        <span class="aurora a2"></span>
+        <span class="grid-spot"></span>
+        <span class="beam beam-h" style="--y: 192px; --dur: 7s; --delay: 0s;"></span>
+        <span class="beam beam-h" style="--y: 448px; --dur: 9s; --delay: 3s;"></span>
+        <span class="beam beam-h rev" style="--y: 320px; --dur: 11s; --delay: 5.5s;"></span>
+        <span class="beam beam-v" style="--x: 64px; --dur: 8s; --delay: 1.5s;"></span>
+        <span class="beam beam-v" style="--x: 1344px; --dur: 10s; --delay: 4s;"></span>
+      </div>
       <div class="container">
         <div class="hero-grid">
         <div class="hero-copy">
@@ -154,7 +165,71 @@
       </div>
     </section>
 
-    <!-- Next days: who we are, products preview, why choose us, success stories, CTA -->
+    <!-- ============ Who we are ============ -->
+    <section class="section about-teaser" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <p class="label"><span class="label-num">01</span>Who We Are</p>
+            <h2 id="about-title">A pioneering tech startup in <span class="hl-tag">Gilgit.</span> <span class="muted">Revolutionizing IT education and creating opportunities.</span></h2>
+          </div>
+          <div class="section-aside">
+            <p>
+              Founded with a vision to bridge the digital divide in Gilgit-Baltistan, Astraj has become the
+              region's premier technology education institute. We combine industry expertise with practical
+              training to prepare students for the global tech workforce.
+            </p>
+            <a href="about.html" class="text-link">
+              More about Astraj
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              </span>
+              <span class="pillar-num">01</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Our Mission</h3>
+              <p>Develop and strengthen the IT industry in GB through comprehensive education and innovation.</p>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="pillar-num">02</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Our Vision</h3>
+              <p>Transform GB into a hub of technological excellence with sustainable IT career pathways.</p>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3l3.5 6z"/></svg>
+              </span>
+              <span class="pillar-num">03</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Our Values</h3>
+              <p>Excellence, innovation, and community-driven growth through practical learning.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next days: programs preview, products preview, why choose us, success stories, CTA -->
   </main>
 
   <!-- ============ Footer ============ -->

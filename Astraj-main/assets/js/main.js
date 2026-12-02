@@ -68,3 +68,32 @@
     }
   });
 })();
+
+/* Cursor-follow spotlight on cards */
+(function () {
+  document.querySelectorAll(".pillar").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+})();
+
+/* Hero grid spotlight that follows the cursor */
+(function () {
+  var hero = document.querySelector(".hero");
+  var bg = hero && hero.querySelector(".hero-bg");
+  if (!hero || !bg || !window.matchMedia("(hover: hover)").matches) return;
+
+  hero.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect();
+    bg.style.setProperty("--hx", (e.clientX - r.left) + "px");
+    bg.style.setProperty("--hy", (e.clientY - r.top) + "px");
+    hero.classList.add("is-lit");
+  });
+
+  hero.addEventListener("pointerleave", function () {
+    hero.classList.remove("is-lit");
+  });
+})();
