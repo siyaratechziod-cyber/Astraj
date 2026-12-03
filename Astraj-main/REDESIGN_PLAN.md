@@ -85,4 +85,5 @@ Each day ends with one commit and a push to GitHub.
 ## Progress log
 
 - Day 1: done (see commit)
-- Day 2: done. Home "Who we are" section with mission, vision and values
+- Day 2: done. Home "Who we are" section with mission, vision and values; animated hero background
+- Day 3: done. Home programs showcase (tabs, detail panel, auto-advance); violet Contact button

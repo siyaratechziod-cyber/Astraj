@@ -1424,3 +1424,617 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   .beam { display: none; }
 }
+
+/* Header "Contact us" button in the violet secondary colour */
+.nav-actions .btn-primary,
+.nav-links .nav-contact-mobile {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--secondary) 70%, transparent);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nav-actions .btn-primary:hover,
+.nav-links .nav-contact-mobile:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--secondary) 85%, #000);
+  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--secondary) 85%, transparent);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Day 3: Programs showcase (tabs + detail panel, auto-advance)
+   ========================================================================== */
+.showcase {
+  --cycle: 6s;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 16px;
+  margin-top: 72px;
+}
+
+.showcase-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.showcase-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 22px 22px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.showcase-tab:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.showcase-tab.is-active {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.st-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--subtle);
+  transition: color 0.25s ease;
+}
+
+.showcase-tab.is-active .st-num {
+  color: var(--secondary-text);
+}
+
+.st-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.st-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Progress line along the bottom of the active tab */
+.showcase-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--secondary) 40%, var(--accent)));
+}
+
+.showcase.is-playing .showcase-tab.is-active::after {
+  animation: st-progress var(--cycle) linear forwards;
+}
+
+.showcase.is-paused .showcase-tab.is-active::after {
+  animation-play-state: paused;
+}
+
+@keyframes st-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Detail panel */
+.showcase-panels {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  padding: 40px;
+  border-radius: 24px;
+  background:
+    radial-gradient(110% 80% at 100% 0%, var(--secondary-soft), transparent 55%),
+    var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.showcase-panels::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--secondary) 45%, transparent),
+    var(--line) 45%,
+    var(--line));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.showcase-panel {
+  position: relative;
+  animation: sp-in 0.5s var(--ease);
+}
+
+.showcase-panel[hidden] {
+  display: none;
+}
+
+@keyframes sp-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sp-bignum {
+  position: absolute;
+  top: -28px;
+  right: -8px;
+  z-index: -1;
+  font-size: 9.5rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--secondary) 35%, transparent);
+  user-select: none;
+}
+
+.showcase-panel h3 {
+  max-width: 16ch;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+
+.sp-desc {
+  max-width: 34rem;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.sp-meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0;
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-meta > div {
+  padding: 14px 28px 14px 0;
+}
+
+.sp-meta > div + div {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+
+.sp-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.sp-meta dd {
+  margin: 4px 0 0;
+  font-weight: 500;
+}
+
+.sp-tags,
+.sp-outcomes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sp-tags {
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.sp-tags li {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.sp-outcomes {
+  gap: 10px 22px;
+  margin-top: 22px;
+}
+
+.sp-outcomes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.sp-outcomes li::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background:
+    var(--secondary-text)
+    center / 11px 11px no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.18;
+  box-shadow: none;
+}
+
+.sp-outcomes li {
+  position: relative;
+}
+
+.sp-outcomes li::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  background: var(--secondary-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.sp-cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.showcase-panel + .showcase-panel,
+.showcase-panels .sp-cta {
+  margin-top: auto;
+}
+
+.showcase-panels .sp-cta {
+  margin-top: 36px;
+}
+
+@media (max-width: 960px) {
+  .showcase {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .showcase-tabs {
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .showcase-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .showcase-tab {
+    flex: none;
+    width: auto;
+    grid-template-columns: auto auto;
+    gap: 8px;
+    padding: 12px 16px;
+    border-color: var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+
+  .showcase-tab.is-active {
+    border-color: color-mix(in srgb, var(--secondary) 45%, var(--line));
+  }
+
+  .st-name {
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .st-meta {
+    display: none;
+  }
+
+  .showcase-panels {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .sp-bignum {
+    font-size: 6.5rem;
+    top: -18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sp-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sp-meta > div:nth-child(3) {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .showcase-panels .sp-cta {
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-panel {
+    animation: none;
+  }
+}
+
+/* Showcase refinements: tidy check marks, pin CTA to the bottom */
+.sp-outcomes li::before {
+  background: var(--secondary-soft);
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+}
+
+.sp-outcomes li::after {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.showcase-panel:not([hidden]) {
+  flex: 1;
+}
+
+.showcase-panels .sp-cta {
+  margin-top: 32px;
+}
+
+.sp-bignum {
+  top: -52px;
+  right: -14px;
+}
+
+/* ==========================================================================
+   Lime theme for "Who we are" and "Programs" (one accent per section, no mixing)
+   Re-points the secondary tokens to lime inside these two sections only.
+   ========================================================================== */
+.about-teaser,
+#programs {
+  --secondary: var(--accent);
+  --on-secondary: #0a0a0a;
+  --secondary-soft: rgba(200, 241, 53, 0.22);
+  --secondary-text: var(--ink);
+}
+
+[data-theme="dark"] .about-teaser,
+[data-theme="dark"] #programs {
+  --secondary-soft: rgba(212, 255, 58, 0.1);
+  --secondary-text: var(--accent);
+}
+
+/* Solid lime marker behind the highlighted word */
+.about-teaser .hl-tag,
+#programs .hl-tag {
+  background: var(--accent);
+  color: #0a0a0a;
+  box-shadow: none;
+}
+
+.about-teaser .label-num,
+#programs .label-num {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+/* Text link: ink text, lime underline */
+.about-teaser .text-link,
+#programs .text-link {
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Cards: lime icon chip fills solid on hover */
+.about-teaser .pillar-icon {
+  color: var(--ink);
+}
+
+[data-theme="dark"] .about-teaser .pillar-icon {
+  color: var(--accent);
+}
+
+.about-teaser .pillar:hover .pillar-icon {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+/* Programs: outlined number in a neutral tone so it stays visible on light */
+#programs .sp-bignum {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+[data-theme="dark"] #programs .sp-bignum {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Programs: solid lime progress line and check marks */
+#programs .showcase-tab::after {
+  height: 3px;
+  background: var(--accent);
+}
+
+#programs .sp-outcomes li::before {
+  background: var(--accent);
+}
+
+#programs .sp-outcomes li::after {
+  background: #0a0a0a;
+}
+
+#programs .showcase-tab.is-active .st-num {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #0a0a0a;
+  justify-self: start;
+}
+
+/* ==========================================================================
+   Minimal pass: no solid colour blocks, quieter glows, accent as small detail
+   ========================================================================== */
+
+/* Highlighted words: thin lime underline instead of a filled block */
+.hl-tag,
+.about-teaser .hl-tag,
+#programs .hl-tag {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+}
+
+/* Section number labels: neutral outline */
+.label-num,
+.about-teaser .label-num,
+#programs .label-num {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Links: thin underline */
+.about-teaser .text-link,
+#programs .text-link {
+  border-bottom: 1px solid var(--accent);
+}
+
+/* Softer tints inside cards and panel */
+.about-teaser,
+#programs {
+  --secondary-soft: rgba(200, 241, 53, 0.1);
+}
+
+[data-theme="dark"] .about-teaser,
+[data-theme="dark"] #programs {
+  --secondary-soft: rgba(212, 255, 58, 0.06);
+}
+
+.about-teaser .container::before {
+  display: none;
+}
+
+.pillar:hover {
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.about-teaser .pillar:hover .pillar-icon {
+  background: var(--secondary-soft);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .about-teaser .pillar:hover .pillar-icon {
+  color: var(--accent);
+}
+
+/* Programs: plain active number, soft check marks */
+#programs .showcase-tab.is-active .st-num {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+
+#programs .showcase-tab::after {
+  height: 2px;
+}
+
+#programs .sp-outcomes li::before {
+  background: var(--secondary-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+#programs .sp-outcomes li::after {
+  background: var(--ink);
+}
+
+/* Hero stats: the 70% card becomes a plain card with a small lime mark */
+.card-accent {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.card-accent .big::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: top;
+}
+
+.card-accent p {
+  color: var(--muted);
+}
+
+/* Hero background: much quieter glow, beams and spotlight */
+.aurora.a1 { opacity: 0.06; }
+.aurora.a2 { opacity: 0.08; }
+[data-theme="dark"] .aurora.a1 { opacity: 0.1; }
+[data-theme="dark"] .aurora.a2 { opacity: 0.05; }
+
+.beam {
+  filter: opacity(0.5);
+}
+
+.grid-spot {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1px);
+}
+
+/* Contact button: keep the colour, drop the glow */
+.nav-actions .btn-primary,
+.nav-links .nav-contact-mobile,
+.nav-actions .btn-primary:hover,
+.nav-links .nav-contact-mobile:hover {
+  box-shadow: none;
+  transform: none;
+}
