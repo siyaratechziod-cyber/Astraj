@@ -2038,3 +2038,105 @@ svg {
   box-shadow: none;
   transform: none;
 }
+
+/* ==========================================================================
+   Secondary colour system: violet (from the Contact button), used minimally.
+   Rule: lime = static emphasis (underlines, dots, progress, checks)
+         violet = interaction (hover, focus, active states)
+   ========================================================================== */
+:root {
+  --violet: #6e56ff;
+  --violet-soft: rgba(110, 86, 255, 0.08);
+  --violet-line: rgba(110, 86, 255, 0.4);
+  --violet-text: #5b3ff5;
+}
+
+[data-theme="dark"] {
+  --violet-soft: rgba(140, 120, 255, 0.12);
+  --violet-line: rgba(160, 140, 255, 0.45);
+  --violet-text: #a796ff;
+}
+
+/* Focus outline and active page marker */
+:focus-visible {
+  outline-color: var(--violet);
+}
+
+.nav-links a[aria-current="page"]::after {
+  background: var(--violet);
+}
+
+.nav-links a:hover {
+  color: var(--violet-text);
+}
+
+.icon-btn:hover {
+  border-color: var(--violet-line);
+  color: var(--violet-text);
+}
+
+/* Buttons and links */
+.btn-secondary:hover {
+  border-color: var(--violet-line);
+  color: var(--violet-text);
+}
+
+.about-teaser .text-link:hover,
+#programs .text-link:hover {
+  color: var(--violet-text);
+  border-bottom-color: var(--violet);
+}
+
+.card-head a:hover {
+  color: var(--violet-text);
+}
+
+.program-list a:hover .go {
+  color: var(--violet-text);
+}
+
+/* Hero: grid spotlight in a faint violet */
+.grid-spot {
+  background-image:
+    linear-gradient(to right, var(--violet-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--violet-line) 1px, transparent 1px);
+  filter: opacity(0.45);
+}
+
+/* Who we are cards: neutral at rest, violet on hover */
+.about-teaser .pillar::before {
+  background: radial-gradient(340px circle at var(--mx) var(--my), var(--violet-soft), transparent 70%);
+}
+
+.about-teaser .pillar:hover::after {
+  background: linear-gradient(160deg, var(--violet-line), var(--line) 60%, var(--line));
+}
+
+.about-teaser .pillar:hover .pillar-icon,
+[data-theme="dark"] .about-teaser .pillar:hover .pillar-icon {
+  background: var(--violet-soft);
+  color: var(--violet-text);
+}
+
+/* Programs showcase: violet for the active number and hover */
+#programs .showcase-tab:hover {
+  color: var(--violet-text);
+}
+
+#programs .showcase-tab.is-active .st-num {
+  color: var(--violet-text);
+}
+
+#programs .showcase-tab.is-active {
+  border-color: color-mix(in srgb, var(--violet) 22%, var(--line));
+}
+
+/* Footer */
+.site-footer ul a:hover {
+  color: var(--violet-text);
+}
+
+.socials a:hover {
+  border-color: var(--violet-line);
+  color: var(--violet-text);
+}
