@@ -88,3 +88,4 @@ Each day ends with one commit and a push to GitHub.
 - Day 2: done. Home "Who we are" section with mission, vision and values; animated hero background
 - Day 3: done. Home programs showcase (tabs, detail panel, auto-advance); violet Contact button
 - Day 4: done. Home products preview (ERP and LMS cards with mini mockups) and "Why choose Astraj" six-item grid
+- Day 5: done. Home success stories (quote with switchable people, gentle autoplay) and closing "Start your journey" call to action

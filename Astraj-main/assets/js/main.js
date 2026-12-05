@@ -199,3 +199,102 @@
     start();
   }
 })();
+
+/* ---------- Day 5: success stories (tabs + gentle autoplay) and CTA spotlight ---------- */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var root = document.querySelector("[data-stories]");
+  if (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) {
+      return document.getElementById(t.getAttribute("aria-controls"));
+    });
+    var current = 0;
+    var timer = null;
+    var stopped = false;
+    var DURATION = 7000;
+
+    var select = function (i, focus) {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, n) {
+        var on = n === current;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[n].hidden = !on;
+      });
+      if (focus) tabs[current].focus();
+      restartProgress();
+    };
+
+    var restartProgress = function () {
+      if (!root.classList.contains("is-playing")) return;
+      root.classList.remove("is-playing");
+      void root.offsetWidth;
+      root.classList.add("is-playing");
+    };
+
+    var start = function () {
+      if (reduce || stopped || timer) return;
+      root.classList.add("is-playing");
+      restartProgress();
+      timer = window.setInterval(function () {
+        select(current + 1);
+      }, DURATION);
+    };
+
+    var pause = function () {
+      window.clearInterval(timer);
+      timer = null;
+      root.classList.remove("is-playing");
+    };
+
+    var stop = function () {
+      stopped = true;
+      pause();
+    };
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        stop();
+        select(i);
+      });
+
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") next = current + 1;
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = current - 1;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        stop();
+        select(next, true);
+      });
+    });
+
+    root.addEventListener("pointerenter", pause);
+    root.addEventListener("pointerleave", start);
+    root.addEventListener("focusin", pause);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) start();
+          else pause();
+        });
+      }, { threshold: 0.35 }).observe(root);
+    } else {
+      start();
+    }
+  }
+
+  var band = document.querySelector(".cta-band");
+  if (band && window.matchMedia("(hover: hover)").matches) {
+    band.addEventListener("pointermove", function (e) {
+      var r = band.getBoundingClientRect();
+      band.style.setProperty("--mx", e.clientX - r.left + "px");
+      band.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  }
+})();
