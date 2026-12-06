@@ -2970,3 +2970,119 @@ svg {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Day 6: Home mobile and tablet pass
+   Fixes found from full-page checks at 390px, 768px and 1024px
+   ========================================================================== */
+
+/* The footer already adds space above itself; avoid a double gap after the CTA */
+.cta-section {
+  padding-bottom: 0;
+}
+
+/* ---------- Tablet (roughly 700px to 960px) ---------- */
+@media (min-width: 700px) and (max-width: 960px) {
+  /* Keep mission, vision and values side by side instead of three wide cards */
+  .pillars {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .pillar {
+    padding: 24px;
+  }
+
+  /* Two product cards per row so the mockups don't grow oversized */
+  .products {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-body {
+    padding: 20px 22px 24px;
+  }
+
+  .product-head h3 {
+    font-size: 1.15rem;
+  }
+
+  /* Tighter story tabs so roles fit on one line */
+  .person {
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .person-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .person-role {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-footer {
+    margin-top: 112px;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 560px) {
+  .site-footer {
+    margin-top: 88px;
+    padding-top: 48px;
+  }
+
+  /* The large outline number overlapped the program title on narrow screens */
+  .sp-bignum {
+    display: none;
+  }
+
+  /* Full-width buttons, same as the hero */
+  .cta-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Compact feature rows: icon on the left, text on the right */
+  .feature {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 22px 20px;
+  }
+
+  .feature-icon {
+    grid-row: span 2;
+  }
+
+  .feature h3 {
+    margin-top: 0;
+    padding-right: 28px;
+    line-height: 1.35;
+  }
+
+  .feature p {
+    margin-top: 4px;
+  }
+
+  .feature-num {
+    top: 24px;
+    right: 20px;
+  }
+
+  /* Slightly smaller quote so it doesn't dominate the screen */
+  .story blockquote p {
+    font-size: 1.2rem;
+  }
+}
+
+/* Stories: when the people sit in a row, run the progress line along the top divider */
+@media (max-width: 960px) {
+  .person-bar {
+    top: -1px;
+    bottom: auto;
+  }
+}
