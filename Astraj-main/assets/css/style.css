@@ -3097,3 +3097,49 @@ svg {
   opacity: 1;
   background: color-mix(in srgb, var(--violet) 85%, #000);
 }
+
+/* ==========================================================================
+   Light mode: minimal pass
+   Colour tints that disappear on black read as noise on white, so light mode
+   drops them: no glows or beams, neutral card borders, plain white surfaces,
+   and a slightly deeper lime so small marks stay crisp on a light background.
+   Dark mode is unchanged.
+   ========================================================================== */
+[data-theme="light"] {
+  --accent: #b5e21f;
+  --grid-line: rgba(10, 10, 10, 0.035);
+}
+
+/* Hero: no coloured glows or travelling beams, just the faint grid */
+[data-theme="light"] .aurora,
+[data-theme="light"] .beam {
+  display: none;
+}
+
+/* Cards and panels: plain white with a neutral hairline border */
+[data-theme="light"] .pillar,
+[data-theme="light"] .showcase-panels {
+  background: var(--surface);
+}
+
+[data-theme="light"] .pillar::after,
+[data-theme="light"] .showcase-panels::after {
+  background: var(--line);
+}
+
+/* Mission, vision and values icons: neutral outline instead of a tinted tile */
+[data-theme="light"] .about-teaser .pillar-icon {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+}
+
+[data-theme="light"] .about-teaser .pillar:hover .pillar-icon {
+  background: var(--surface-2);
+}
+
+/* Softer cursor spotlight on white */
+[data-theme="light"] .about-teaser,
+[data-theme="light"] #programs {
+  --secondary-soft: rgba(181, 226, 31, 0.08);
+}
