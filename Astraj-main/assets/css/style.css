@@ -3086,3 +3086,14 @@ svg {
     bottom: auto;
   }
 }
+
+/* Hero "Start learning" button: same solid violet as the header Contact button */
+.hero-cta .btn-primary {
+  background: var(--violet);
+  color: #fff;
+}
+
+.hero-cta .btn-primary:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--violet) 85%, #000);
+}
