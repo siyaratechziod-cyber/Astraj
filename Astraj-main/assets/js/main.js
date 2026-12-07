@@ -298,3 +298,24 @@
     });
   }
 })();
+
+/* ---------- About: mission, vision, values fill in on scroll ---------- */
+(function () {
+  var root = document.querySelector("[data-mvv]");
+  if (!root || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  root.classList.add("mvv-anim");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+
+  root.querySelectorAll(".mvv-row").forEach(function (row) {
+    io.observe(row);
+  });
+})();

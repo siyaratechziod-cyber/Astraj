@@ -3143,3 +3143,524 @@ svg {
 [data-theme="light"] #programs {
   --secondary-soft: rgba(181, 226, 31, 0.08);
 }
+
+/* ==========================================================================
+   Day 7: About page (hero facts, story, mission, vision, values)
+   Minimal: hairlines and type, lime for small static marks, violet on hover
+   ========================================================================== */
+
+/* ---------- Page hero facts ---------- */
+.about-hero {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.about-hero .lead {
+  max-width: 46rem;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 72px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-facts > div {
+  padding: 24px 24px 26px 0;
+}
+
+.about-facts > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.about-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.about-facts dd {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* ---------- Our story ---------- */
+.story-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 64px;
+  margin-top: 20px;
+}
+
+.story-statement {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.story-text {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.story-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.story-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  transition: border-color 0.3s ease, transform 0.4s var(--ease);
+}
+
+/* Thin lime line across the top that draws in on hover */
+.story-step::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+
+.story-step:hover {
+  border-color: var(--violet-line);
+  transform: translateY(-2px);
+}
+
+.story-step:hover::before {
+  transform: scaleX(1);
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--subtle);
+}
+
+.story-step h3 {
+  margin-top: 48px;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.story-step p {
+  flex: 1;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.step-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s var(--ease);
+}
+
+.step-link:hover {
+  color: var(--violet-text);
+}
+
+.step-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Mission, vision, values ---------- */
+.mvv {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.mvv-row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mvv-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mvv-side h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.mvv-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  color: var(--ink);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.mvv-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mvv-row:hover .mvv-icon {
+  background: var(--violet-soft);
+  border-color: transparent;
+  color: var(--violet-text);
+}
+
+.mvv-side,
+.mvv-text,
+.values-list {
+  align-self: start;
+}
+
+.mvv-text {
+  max-width: 44rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.values-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.values-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.values-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .about-facts {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 56px;
+  }
+
+  .about-facts > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .about-facts > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .story-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .story-steps {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .story-step h3 {
+    margin-top: 28px;
+  }
+
+  .mvv {
+    margin-top: 48px;
+  }
+
+  .mvv-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 32px 0;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 960px) {
+  .story-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .story-step {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-facts > div {
+    padding: 18px 12px 20px 0;
+  }
+
+  .about-facts > div + div {
+    padding-left: 12px;
+  }
+
+  .about-facts > div:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .about-facts dd {
+    font-size: 0.95rem;
+  }
+
+  .story-step {
+    padding: 24px 22px;
+  }
+
+  .values-list li {
+    font-size: 0.92rem;
+    padding: 8px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-step::before {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   About: mission, vision, values as the page centrepiece
+   Big outlined words that fill in on scroll, a short lime line per row,
+   values that appear one by one. Still neutral: no tinted backgrounds.
+   ========================================================================== */
+.mvv {
+  margin-top: 64px;
+  padding: 0 56px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.mvv-row {
+  position: relative;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 64px;
+  padding: 64px 0;
+}
+
+.mvv-row:last-child {
+  border-bottom: 0;
+}
+
+/* Short lime line that draws in at the top of each row */
+.mvv-row::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 72px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease) 0.2s;
+}
+
+.mvv-row:first-child::before {
+  top: 0;
+}
+
+.mvv-side {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: start;
+  column-gap: 14px;
+}
+
+.mvv-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+}
+
+/* Big outlined word that fills with ink from left to right */
+.mvv-side .mvv-word {
+  grid-column: 1 / -1;
+  margin-top: 32px;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 35%, transparent);
+  background: linear-gradient(90deg, var(--ink) 0 50%, transparent 50% 100%);
+  background-size: 200% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 1.3s var(--ease);
+}
+
+.mvv-dot {
+  -webkit-text-fill-color: var(--accent);
+  -webkit-text-stroke: 0;
+}
+
+.mvv-row .mvv-text,
+.mvv-row .values-list {
+  align-self: end;
+}
+
+.mvv-row .mvv-text {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+
+.mvv-row:hover .mvv-num {
+  color: var(--violet-text);
+}
+
+/* Scroll animation, only when JavaScript is running and motion is allowed */
+.mvv-anim .mvv-row::before {
+  transform: scaleX(0);
+}
+
+.mvv-anim .mvv-row.is-in::before {
+  transform: scaleX(1);
+}
+
+.mvv-anim .mvv-word {
+  background-position: 100% 0;
+}
+
+.mvv-anim .mvv-row.is-in .mvv-word {
+  background-position: 0 0;
+}
+
+.mvv-anim .values-list li {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease);
+}
+
+.mvv-anim .mvv-row.is-in .values-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.mvv-anim .mvv-row.is-in .values-list li:nth-child(2) { transition-delay: 0.08s; }
+.mvv-anim .mvv-row.is-in .values-list li:nth-child(3) { transition-delay: 0.16s; }
+.mvv-anim .mvv-row.is-in .values-list li:nth-child(4) { transition-delay: 0.24s; }
+.mvv-anim .mvv-row.is-in .values-list li:nth-child(5) { transition-delay: 0.32s; }
+
+@media (max-width: 960px) {
+  .mvv {
+    padding: 0 28px;
+    border-radius: 24px;
+  }
+
+  .mvv-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 44px 0;
+  }
+
+  .mvv-side .mvv-word {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mvv {
+    padding: 0 20px;
+    border-radius: 22px;
+  }
+
+  .mvv-row {
+    gap: 20px;
+    padding: 36px 0;
+  }
+
+  .mvv-side .mvv-word {
+    font-size: 3.2rem;
+  }
+}
+
+/* Values as a clean list with hairline dividers instead of wrapping pills */
+.mvv-row .values-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.mvv-row .values-list li {
+  gap: 14px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  letter-spacing: -0.015em;
+}
+
+.mvv-row .values-list li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .mvv-row .values-list li {
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+}
