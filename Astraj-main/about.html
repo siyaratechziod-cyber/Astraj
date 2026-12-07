@@ -57,6 +57,16 @@
     <!-- ============ Page hero (Day 7) ============ -->
     <section class="page-hero about-hero grid-bg">
       <div class="container">
+        <svg class="about-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <circle class="ring" cx="200" cy="200" r="190"/>
+          <circle class="ring" cx="200" cy="200" r="140"/>
+          <circle class="ring" cx="200" cy="200" r="90"/>
+          <circle class="ring" cx="200" cy="200" r="40"/>
+          <g class="orbit orbit-a"><circle class="arc" cx="200" cy="200" r="140"/></g>
+          <g class="orbit orbit-b"><circle class="sat" cx="200" cy="10" r="4"/></g>
+          <g class="orbit orbit-c"><circle class="sat sat-ink" cx="200" cy="110" r="3"/></g>
+          <circle class="core" cx="200" cy="200" r="6"/>
+        </svg>
         <p class="label"><span class="pulse"></span>Who We Are</p>
         <h1>About <span class="hl-tag">Astraj.</span></h1>
         <p class="lead">Founded with a vision to bridge the digital divide in Gilgit-Baltistan, Astraj has become the region's premier technology education institute. We combine industry expertise with practical training to prepare students for the global tech workforce.</p>
@@ -86,7 +96,7 @@
     <section class="section" id="story" aria-labelledby="story-title">
       <div class="container">
         <p class="label"><span class="label-num">01</span>Our Story</p>
-        <div class="story-intro">
+        <div class="story-intro" data-reveal>
           <h2 id="story-title" class="story-statement">
             A pioneering tech startup in <span class="hl-tag">Gilgit,</span>
             <span class="muted">revolutionizing IT education and creating opportunities.</span>
@@ -97,7 +107,7 @@
           </p>
         </div>
 
-        <ol class="story-steps">
+        <ol class="story-steps" data-reveal-group>
           <li class="story-step">
             <span class="step-num">01</span>
             <h3>Education</h3>
@@ -129,7 +139,7 @@
     <!-- ============ Mission, vision, values (Day 7) ============ -->
     <section class="section" id="mission" aria-labelledby="mission-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="label"><span class="label-num">02</span>What Drives Us</p>
           <h2 id="mission-title">Mission, vision <span class="muted">and values.</span></h2>
         </div>

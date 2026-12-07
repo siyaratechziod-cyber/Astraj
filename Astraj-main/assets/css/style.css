@@ -3664,3 +3664,138 @@ svg {
     font-size: 1rem;
   }
 }
+
+/* ==========================================================================
+   About page motion: calm entrance, drawn underline, slow orbit, scroll reveals
+   All motion is skipped when the visitor prefers reduced motion.
+   ========================================================================== */
+.about-hero .container {
+  position: relative;
+}
+
+/* Decorative orbit on the right of the hero */
+.about-orbit {
+  position: absolute;
+  top: -24px;
+  right: 0;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  pointer-events: none;
+}
+
+.about-orbit .ring {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.about-orbit .ring:nth-child(1) {
+  stroke-dasharray: 2 6;
+}
+
+.about-orbit .arc {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 110 770;
+}
+
+.about-orbit .sat {
+  fill: var(--accent);
+}
+
+.about-orbit .sat-ink {
+  fill: var(--ink);
+}
+
+.about-orbit .core {
+  fill: var(--ink);
+}
+
+.about-orbit .orbit {
+  transform-origin: 200px 200px;
+}
+
+/* Underline under "Astraj." drawn with a background so it can animate */
+.about-hero h1 .hl-tag {
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 94% / 100% 0.09em;
+}
+
+@media (max-width: 1100px) {
+  .about-orbit {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance */
+  .about-hero .label,
+  .about-hero h1,
+  .about-hero .lead,
+  .about-facts > div {
+    opacity: 0;
+    animation: about-rise 0.8s var(--ease) forwards;
+  }
+
+  .about-hero h1 { animation-delay: 0.08s; }
+  .about-hero .lead { animation-delay: 0.18s; }
+  .about-facts > div:nth-child(1) { animation-delay: 0.3s; }
+  .about-facts > div:nth-child(2) { animation-delay: 0.38s; }
+  .about-facts > div:nth-child(3) { animation-delay: 0.46s; }
+  .about-facts > div:nth-child(4) { animation-delay: 0.54s; }
+
+  .about-hero h1 .hl-tag {
+    background-size: 0% 0.09em;
+    animation: about-underline 0.9s var(--ease) 0.6s forwards;
+  }
+
+  .about-orbit {
+    opacity: 0;
+    animation: fade-in 1.2s ease 0.3s forwards;
+  }
+
+  .about-orbit .orbit-a { animation: about-spin 28s linear infinite; }
+  .about-orbit .orbit-b { animation: about-spin 40s linear infinite reverse; }
+  .about-orbit .orbit-c { animation: about-spin 18s linear infinite; }
+
+  /* Scroll reveals (classes added by main.js) */
+  /* Uses opacity and the separate translate property so hover transforms keep working */
+  .reveal-on [data-reveal],
+  .reveal-on [data-reveal-group] > * {
+    opacity: 0;
+  }
+
+  .reveal-on [data-reveal].is-in,
+  .reveal-on [data-reveal-group].is-in > * {
+    animation: reveal-in 0.9s var(--ease) forwards;
+  }
+
+  .reveal-on [data-reveal-group].is-in > :nth-child(2) { animation-delay: 0.1s; }
+  .reveal-on [data-reveal-group].is-in > :nth-child(3) { animation-delay: 0.2s; }
+  .reveal-on [data-reveal-group].is-in > :nth-child(4) { animation-delay: 0.3s; }
+}
+
+@keyframes about-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes about-underline {
+  to { background-size: 100% 0.09em; }
+}
+
+@keyframes about-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: none; }
+}
+
+.about-orbit {
+  top: -44px;
+  width: 340px;
+  height: 340px;
+}

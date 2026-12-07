@@ -319,3 +319,24 @@
     io.observe(row);
   });
 })();
+
+/* ---------- Scroll reveals for [data-reveal] and [data-reveal-group] ---------- */
+(function () {
+  var items = document.querySelectorAll("[data-reveal], [data-reveal-group]");
+  if (!items.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.documentElement.classList.add("reveal-on");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+
+  items.forEach(function (el) {
+    io.observe(el);
+  });
+})();
