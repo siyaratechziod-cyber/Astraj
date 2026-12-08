@@ -340,3 +340,93 @@
     io.observe(el);
   });
 })();
+
+/* ---------- About: reasons display panel and counting numbers ---------- */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Reasons: the display panel follows the hovered row, or the row at the centre while scrolling */
+  var reasons = document.querySelector("[data-reasons]");
+  if (reasons) {
+    var rows = Array.prototype.slice.call(reasons.querySelectorAll(".reason"));
+    var panel = reasons.querySelector(".reasons-display");
+    var num = panel.querySelector(".rd-num");
+    var fact = panel.querySelector(".rd-fact");
+    var caption = panel.querySelector(".rd-caption");
+    var bar = panel.querySelector(".rd-bar span");
+    var current = 0;
+    var swapTimer = null;
+
+    var activate = function (i) {
+      if (i === current) return;
+      current = i;
+      rows.forEach(function (r, n) {
+        r.classList.toggle("is-active", n === i);
+      });
+      bar.style.width = ((i + 1) / rows.length) * 100 + "%";
+      num.textContent = ("0" + (i + 1)).slice(-2) + " / " + ("0" + rows.length).slice(-2);
+
+      var swap = function () {
+        fact.textContent = rows[i].getAttribute("data-fact");
+        caption.textContent = rows[i].getAttribute("data-caption");
+        panel.classList.remove("is-swapping");
+      };
+      window.clearTimeout(swapTimer);
+      if (reduce) {
+        swap();
+      } else {
+        panel.classList.add("is-swapping");
+        swapTimer = window.setTimeout(swap, 200);
+      }
+    };
+
+    rows.forEach(function (row, i) {
+      row.addEventListener("pointerenter", function () {
+        activate(i);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) activate(rows.indexOf(entry.target));
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      rows.forEach(function (row) {
+        io.observe(row);
+      });
+    }
+  }
+
+  /* Numbers: count up once when the row scrolls into view */
+  var numbers = document.querySelector("[data-numbers]");
+  if (numbers && !reduce && "IntersectionObserver" in window) {
+    var counters = Array.prototype.slice.call(numbers.querySelectorAll("[data-count]"));
+    var run = function () {
+      var start = null;
+      var DURATION = 1400;
+      var step = function (t) {
+        if (start === null) start = t;
+        var p = Math.min((t - start) / DURATION, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        counters.forEach(function (el) {
+          var target = parseFloat(el.getAttribute("data-count"));
+          var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+          el.textContent = (target * eased).toFixed(decimals);
+        });
+        if (p < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    var no = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          no.disconnect();
+          run();
+        }
+      });
+    }, { threshold: 0.4 });
+    no.observe(numbers);
+  }
+})();

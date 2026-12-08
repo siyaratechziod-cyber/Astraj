@@ -91,3 +91,4 @@ Each day ends with one commit and a push to GitHub.
 - Day 5: done. Home success stories (quote with switchable people, gentle autoplay) and closing "Start your journey" call to action
 - Day 6: done. Home mobile and tablet pass (checked at 390, 768 and 1024px; tablet grids, compact phone rows, spacing above footer)
 - Day 7: done. About page hero with facts strip, "Our story" (education, products, careers) and mission, vision and values
+- Day 8: done. About "Why choose us" (list with live display panel), counting numbers and split call to action

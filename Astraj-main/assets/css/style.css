@@ -3799,3 +3799,321 @@ svg {
   width: 340px;
   height: 340px;
 }
+
+/* ==========================================================================
+   Day 8: About page (why choose us, numbers, call to action)
+   ========================================================================== */
+
+/* ---------- Why choose us: list with a sticky display panel ---------- */
+.reasons {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  margin-top: 72px;
+}
+
+.reasons-display {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  padding: 36px 40px 40px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Faint grid in the corner of the panel */
+.reasons-display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000, transparent 60%);
+  mask-image: radial-gradient(circle at 100% 0%, #000, transparent 60%);
+}
+
+.rd-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+}
+
+.rd-fact {
+  margin-top: auto;
+  font-size: clamp(5rem, 9vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  color: var(--ink);
+}
+
+.rd-caption {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.rd-fact,
+.rd-caption {
+  transition: opacity 0.25s ease, translate 0.35s var(--ease);
+}
+
+.reasons-display.is-swapping .rd-fact,
+.reasons-display.is-swapping .rd-caption {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+/* Six-step progress line */
+.rd-bar {
+  display: block;
+  height: 2px;
+  margin-top: 32px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rd-bar span {
+  display: block;
+  width: calc(100% / 6);
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s var(--ease);
+}
+
+.reasons-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.reason {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  padding: 26px 0 26px 20px;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.3s ease;
+}
+
+/* Violet marker on the active row */
+.reason::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 26px;
+  bottom: 26px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--violet);
+  transform: scaleY(0);
+  transition: transform 0.35s var(--ease);
+}
+
+.reason.is-active::before {
+  transform: scaleY(1);
+}
+
+.reason-num {
+  padding-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--subtle);
+  transition: color 0.2s ease;
+}
+
+.reason.is-active .reason-num {
+  color: var(--violet-text);
+}
+
+.reason h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.reason p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+/* Dim the rows that are not active, only where the display panel is shown */
+@media (min-width: 961px) and (hover: hover) {
+  .reasons-list .reason:not(.is-active) {
+    opacity: 0.5;
+  }
+
+  .reason {
+    cursor: default;
+  }
+}
+
+/* ---------- Numbers ---------- */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.number {
+  padding: 40px 24px 36px;
+}
+
+.number:first-child {
+  padding-left: 0;
+}
+
+.number + .number {
+  border-left: 1px solid var(--line);
+}
+
+.number-value {
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.number-unit {
+  color: var(--subtle);
+  transition: color 0.2s ease;
+}
+
+.number:hover .number-unit {
+  color: var(--violet-text);
+}
+
+.number-label {
+  max-width: 14rem;
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---------- Call to action: split layout ---------- */
+.cta-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 56px;
+  padding: 80px 64px;
+  text-align: left;
+}
+
+.cta-split h2 {
+  margin-top: 20px;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.cta-split .cta-lead {
+  margin-top: 0;
+}
+
+.cta-split .cta-actions {
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+
+.cta-split .cta-grid {
+  -webkit-mask-image: radial-gradient(ellipse 50% 80% at 100% 100%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 50% 80% at 100% 100%, #000 10%, transparent 70%);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .reasons {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 48px;
+  }
+
+  .reasons-display {
+    display: none;
+  }
+
+  .reason::before {
+    display: none;
+  }
+
+  .reason {
+    padding-left: 0;
+  }
+
+  .numbers {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 48px;
+  }
+
+  .number,
+  .number:first-child {
+    padding: 32px 20px 28px 0;
+  }
+
+  .number + .number {
+    border-left: 0;
+  }
+
+  .number:nth-child(even) {
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+
+  .number:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .number:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cta-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 64px 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .reason {
+    grid-template-columns: 36px 1fr;
+    padding: 20px 0;
+  }
+
+  .reason h3 {
+    font-size: 1.1rem;
+  }
+
+  .number-value {
+    font-size: 2.4rem;
+  }
+
+  .cta-split {
+    padding: 52px 22px;
+  }
+}
+
+@media (max-width: 960px) {
+  .reason.is-active .reason-num {
+    color: var(--subtle);
+  }
+}
