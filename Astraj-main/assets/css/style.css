@@ -4117,3 +4117,390 @@ svg {
     color: var(--subtle);
   }
 }
+
+/* ==========================================================================
+   Day 9: Programs page (hero with level meter, level filter, program cards)
+   ========================================================================== */
+
+/* ---------- Page hero ---------- */
+.programs-hero {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.programs-hero .container {
+  position: relative;
+}
+
+.programs-hero .lead {
+  max-width: 46rem;
+}
+
+.programs-hero h1 .hl-tag {
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 94% / 100% 0.09em;
+}
+
+/* Small decorative level meter on the right of the hero */
+.level-meter {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: 300px;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.lm-title {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.lm-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lm-row i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.lm-row b {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .level-meter {
+    display: none;
+  }
+}
+
+/* Hero entrance, same motion as the About page */
+@media (prefers-reduced-motion: no-preference) {
+  .programs-hero .label,
+  .programs-hero h1,
+  .programs-hero .lead,
+  .programs-hero .about-facts > div,
+  .programs-hero .level-meter {
+    opacity: 0;
+    animation: about-rise 0.8s var(--ease) forwards;
+  }
+
+  .programs-hero h1 { animation-delay: 0.08s; }
+  .programs-hero .lead { animation-delay: 0.18s; }
+  .programs-hero .level-meter { animation-delay: 0.25s; }
+  .programs-hero .about-facts > div:nth-child(1) { animation-delay: 0.3s; }
+  .programs-hero .about-facts > div:nth-child(2) { animation-delay: 0.38s; }
+  .programs-hero .about-facts > div:nth-child(3) { animation-delay: 0.46s; }
+  .programs-hero .about-facts > div:nth-child(4) { animation-delay: 0.54s; }
+
+  .programs-hero h1 .hl-tag {
+    background-size: 0% 0.09em;
+    animation: about-underline 0.9s var(--ease) 0.6s forwards;
+  }
+
+  .lm-row b {
+    animation: lm-fill 1.2s var(--ease) both;
+  }
+
+  .lm-row:nth-child(3) b { animation-delay: 0.6s; }
+  .lm-row:nth-child(4) b { animation-delay: 0.75s; }
+  .lm-row:nth-child(2) b { animation-delay: 0.45s; }
+}
+
+@keyframes lm-fill {
+  from { width: 0; }
+}
+
+/* ---------- Level filter ---------- */
+.filter-bar {
+  position: sticky;
+  top: calc(var(--header-h) + 12px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.filter {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--violet-soft);
+  box-shadow: inset 0 0 0 1px var(--violet-line);
+  color: var(--violet-text);
+}
+
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--subtle);
+}
+
+.filter-btn[aria-pressed="true"] .filter-count {
+  color: inherit;
+}
+
+.filter-status {
+  padding-right: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+/* ---------- Program cards ---------- */
+.program-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  scroll-margin-top: calc(var(--header-h) + 96px);
+  transition: border-color 0.3s ease, transform 0.4s var(--ease);
+}
+
+.program-card:hover {
+  border-color: var(--violet-line);
+  transform: translateY(-2px);
+}
+
+.program-card[hidden] {
+  display: none;
+}
+
+.program-card.is-entering {
+  animation: reveal-in 0.5s var(--ease) both;
+}
+
+.pc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pc-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--subtle);
+}
+
+/* Three small bars: how advanced the program is */
+.pc-level {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pc-level i {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.pc-level i.on {
+  background: var(--accent);
+}
+
+.pc-level i.half {
+  background: linear-gradient(90deg, var(--accent) 50%, var(--line-strong) 50%);
+}
+
+.program-card h3 {
+  margin-top: 40px;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.pc-meta {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.pc-desc {
+  flex: 1;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.pc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-tags li {
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pc-outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 20px 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.pc-outcomes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pc-outcomes li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .programs-hero .about-facts {
+    margin-top: 56px;
+  }
+
+  .filter-bar {
+    margin-top: 48px;
+  }
+
+  .filter-status {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .program-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .filter-bar {
+    border-radius: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+
+  .program-card {
+    padding: 24px 22px;
+  }
+
+  .program-card h3 {
+    margin-top: 28px;
+    font-size: 1.3rem;
+  }
+}
+
+/* Programs: keep the level meter inside the container padding */
+.level-meter {
+  right: 24px;
+}
+
+/* Programs: on phones the four filter buttons sit in a 2 x 2 grid so none is cut off */
+@media (max-width: 560px) {
+  .filter-bar {
+    overflow: visible;
+  }
+
+  .filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .filter-btn {
+    justify-content: center;
+  }
+}

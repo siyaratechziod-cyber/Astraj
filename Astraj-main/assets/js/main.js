@@ -430,3 +430,58 @@
     no.observe(numbers);
   }
 })();
+
+/* ---------- Programs: level filter ---------- */
+(function () {
+  var bar = document.querySelector("[data-filter]");
+  if (!bar) return;
+
+  var buttons = Array.prototype.slice.call(bar.querySelectorAll(".filter-btn"));
+  var status = bar.querySelector(".filter-status");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".program-card"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var names = { all: "", beginner: "beginner ", intermediate: "intermediate ", advanced: "advanced " };
+
+  var apply = function (level, updateHash) {
+    if (!names.hasOwnProperty(level)) level = "all";
+    var shown = 0;
+
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-level") === level ? "true" : "false");
+    });
+
+    cards.forEach(function (card) {
+      var levels = card.getAttribute("data-levels").split(" ");
+      var match = level === "all" || levels.indexOf(level) !== -1;
+      var wasHidden = card.hidden;
+      card.hidden = !match;
+      if (match) {
+        shown++;
+        if (wasHidden && !reduce) {
+          card.classList.remove("is-entering");
+          void card.offsetWidth;
+          card.classList.add("is-entering");
+        }
+      }
+    });
+
+    var word = shown === 1 ? " program" : " programs";
+    status.textContent = level === "all"
+      ? "Showing all " + shown + word
+      : "Showing " + shown + " " + names[level] + word.trim();
+
+    if (updateHash && window.history && history.replaceState) {
+      history.replaceState(null, "", level === "all" ? location.pathname : "#" + level);
+    }
+  };
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      apply(b.getAttribute("data-level"), true);
+    });
+  });
+
+  /* Open with a level already chosen, e.g. programs.html#beginner */
+  var fromHash = location.hash.replace("#", "");
+  if (names.hasOwnProperty(fromHash) && fromHash !== "all") apply(fromHash, false);
+})();
