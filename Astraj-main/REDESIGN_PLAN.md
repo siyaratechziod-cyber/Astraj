@@ -93,4 +93,4 @@ Each day ends with one commit and a push to GitHub.
 - Day 7: done. About page hero with facts strip, "Our story" (education, products, careers) and mission, vision and values
 - Day 8: done. About "Why choose us" (list with live display panel), counting numbers and split call to action
 - Day 9: done. Programs page hero (facts, level meter) and level filter (all, beginner, intermediate, advanced) with four program cards
-- Day 10: done. Programs detailed information (sticky program index that follows your scroll, full detail block per program, "Included in every program", View details link on each card)
+- Day 10: done. Programs detailed information (sticky program index with scrollspy, spec-sheet detail per program with duration, level, what you learn, tools and outcomes, "Included in every program", View details link on each card). Reworked for a cleaner, more professional layout

@@ -492,7 +492,6 @@
   if (!root || !("IntersectionObserver" in window)) return;
 
   var links = Array.prototype.slice.call(root.querySelectorAll(".details-index a"));
-  var bar = root.querySelector(".di-progress span");
   var blocks = links.map(function (a) {
     return document.querySelector(a.getAttribute("href"));
   });
@@ -505,7 +504,6 @@
       else a.removeAttribute("aria-current");
       if (blocks[n]) blocks[n].classList.toggle("is-current", on);
     });
-    if (bar) bar.style.width = ((i + 1) / links.length) * 100 + "%";
   }
 
   var io = new IntersectionObserver(function (entries) {
