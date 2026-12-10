@@ -485,3 +485,35 @@
   var fromHash = location.hash.replace("#", "");
   if (names.hasOwnProperty(fromHash) && fromHash !== "all") apply(fromHash, false);
 })();
+
+/* Day 10: Programs details index (scrollspy and progress bar) */
+(function () {
+  var root = document.querySelector("[data-details]");
+  if (!root || !("IntersectionObserver" in window)) return;
+
+  var links = Array.prototype.slice.call(root.querySelectorAll(".details-index a"));
+  var bar = root.querySelector(".di-progress span");
+  var blocks = links.map(function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  });
+
+  function setActive(i) {
+    links.forEach(function (a, n) {
+      var on = n === i;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+      if (blocks[n]) blocks[n].classList.toggle("is-current", on);
+    });
+    if (bar) bar.style.width = ((i + 1) / links.length) * 100 + "%";
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) setActive(blocks.indexOf(e.target));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+
+  blocks.forEach(function (b) { if (b) io.observe(b); });
+  setActive(0);
+})();
