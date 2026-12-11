@@ -94,3 +94,4 @@ Each day ends with one commit and a push to GitHub.
 - Day 8: done. About "Why choose us" (list with live display panel), counting numbers and split call to action
 - Day 9: done. Programs page hero (facts, level meter) and level filter (all, beginner, intermediate, advanced) with four program cards
 - Day 10: done. Programs detailed information (sticky program index with scrollspy, spec-sheet detail per program with duration, level, what you learn, tools and outcomes, "Included in every program", View details link on each card). Reworked for a cleaner, more professional layout
+- Day 11: done. Programs side-by-side comparison table (duration, level, tools, outcomes, included features), "Show differences only" switch, column highlight on hover, sticky row labels with sideways scroll on phone

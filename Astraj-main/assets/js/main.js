@@ -515,3 +515,32 @@
   blocks.forEach(function (b) { if (b) io.observe(b); });
   setActive(0);
 })();
+
+/* Day 11: Programs comparison (differences toggle and column highlight) */
+(function () {
+  var root = document.querySelector("[data-compare]");
+  if (!root) return;
+
+  var toggle = root.querySelector("[data-compare-diff]");
+  var table = root.querySelector(".cmp-table");
+
+  if (toggle) {
+    toggle.addEventListener("change", function () {
+      root.classList.toggle("is-diff", toggle.checked);
+    });
+  }
+
+  if (table) {
+    table.addEventListener("pointerover", function (e) {
+      var cell = e.target.closest("td, th");
+      if (!cell || !table.contains(cell)) return;
+      var i = cell.cellIndex;
+      var spans = cell.colSpan > 1;
+      if (i > 0 && !spans) table.setAttribute("data-col", i);
+      else table.removeAttribute("data-col");
+    });
+    table.addEventListener("pointerleave", function () {
+      table.removeAttribute("data-col");
+    });
+  }
+})();
