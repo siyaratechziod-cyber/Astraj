@@ -5383,3 +5383,307 @@ svg {
     min-width: 680px;
   }
 }
+
+/* =========================================================
+   Day 12: Programs page, enrolment call to action
+   ========================================================= */
+
+.enrol {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 64px;
+  padding: 72px 64px;
+  text-align: left;
+}
+
+.enrol .cta-grid {
+  -webkit-mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 55% 80% at 0% 100%, #000 10%, transparent 70%);
+}
+
+.enrol-copy h2 {
+  margin-top: 20px;
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.enrol-copy .cta-lead {
+  max-width: 26rem;
+}
+
+.enrol-contact {
+  display: grid;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.enrol-contact dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.enrol-contact dd {
+  margin: 4px 0 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.enrol-contact a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.enrol-contact a:hover {
+  color: var(--violet-text);
+  text-decoration-color: var(--violet-line);
+}
+
+/* Program picker */
+.enrol-pick fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.enrol-pick legend {
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.enrol-opts {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.enrol-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.enrol-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.enrol-radio {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.enrol-name {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.enrol-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+.enrol-opt:hover {
+  border-color: var(--line-strong);
+}
+
+.enrol-opt:has(input:checked) {
+  border-color: var(--violet-line);
+  background: var(--violet-soft);
+}
+
+.enrol-opt input:checked + .enrol-radio {
+  border-color: var(--violet);
+  box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 9px var(--violet);
+}
+
+.enrol-opt:has(input:focus-visible) {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.enrol-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.enrol-go {
+  background: var(--violet);
+  color: #fff;
+}
+
+.enrol-go:hover {
+  background: var(--violet);
+  filter: brightness(1.08);
+}
+
+.enrol-go b {
+  font-weight: 600;
+}
+
+.enrol-go.is-swap b {
+  animation: enrol-swap 0.35s var(--ease);
+}
+
+@keyframes enrol-swap {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.enrol-note {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--subtle);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .enrol {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 56px 40px;
+  }
+
+  .enrol-contact {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .enrol {
+    padding: 40px 22px;
+    border-radius: 22px;
+  }
+
+  .enrol-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .enrol-opt {
+    grid-template-columns: 20px 1fr;
+    row-gap: 4px;
+    padding: 14px 16px;
+  }
+
+  .enrol-meta {
+    grid-column: 2;
+    white-space: normal;
+  }
+
+  .enrol-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enrol-go.is-swap b {
+    animation: none;
+  }
+}
+
+/* Enrolment: one full-width button, email as a quiet text link */
+.enrol-actions .enrol-go {
+  width: 100%;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 24px;
+  font-size: 1rem;
+}
+
+.enrol-go svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.enrol-go:hover svg {
+  transform: translateX(3px);
+}
+
+.enrol-note {
+  line-height: 1.6;
+}
+
+.enrol-note a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.enrol-note a:hover {
+  color: var(--violet-text);
+  text-decoration-color: var(--violet-line);
+}
+
+@media (max-width: 560px) {
+  .enrol-actions .enrol-go {
+    height: auto;
+    min-height: 52px;
+    padding: 12px 20px;
+    text-align: left;
+  }
+}
+
+/* Mobile pass (Day 12): long level names may wrap so detail cards never exceed the screen */
+.details-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 560px) {
+  .detail-facts dd {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-facts div:first-child dd {
+    white-space: nowrap;
+  }
+
+  .detail-facts div:last-child {
+    min-width: 0;
+  }
+}
+
+/* Enrolment: let the picker shrink inside the band on small screens */
+.enrol > *,
+.enrol-pick fieldset {
+  min-width: 0;
+}
+
+.enrol-go svg {
+  flex: none;
+}

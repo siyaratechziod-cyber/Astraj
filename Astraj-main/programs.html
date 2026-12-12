@@ -254,7 +254,7 @@
               </div>
               <footer class="detail-foot">
                 <p>Certification and job placement support included</p>
-                <a href="contact.html" class="detail-link">Ask about this program
+                <a href="#enrol" class="detail-link" data-enrol-pick="web-development">Ask about this program
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </footer>
@@ -291,7 +291,7 @@
               </div>
               <footer class="detail-foot">
                 <p>Certification and job placement support included</p>
-                <a href="contact.html" class="detail-link">Ask about this program
+                <a href="#enrol" class="detail-link" data-enrol-pick="mobile-development">Ask about this program
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </footer>
@@ -328,7 +328,7 @@
               </div>
               <footer class="detail-foot">
                 <p>Certification and job placement support included</p>
-                <a href="contact.html" class="detail-link">Ask about this program
+                <a href="#enrol" class="detail-link" data-enrol-pick="data-science">Ask about this program
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </footer>
@@ -365,7 +365,7 @@
               </div>
               <footer class="detail-foot">
                 <p>Certification and job placement support included</p>
-                <a href="contact.html" class="detail-link">Ask about this program
+                <a href="#enrol" class="detail-link" data-enrol-pick="ui-ux-design">Ask about this program
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </footer>
@@ -507,7 +507,64 @@
       </div>
     </section>
 
-    <!-- Next day: enrolment call to action -->
+    <!-- ============ Enrolment call to action (Day 12) ============ -->
+    <section class="section cta-section enrol-section" id="enrol" aria-labelledby="enrol-title">
+      <div class="container">
+        <div class="cta-band enrol" data-enrol data-reveal>
+          <div class="cta-grid" aria-hidden="true"></div>
+
+          <div class="enrol-copy">
+            <p class="label">Enrolment</p>
+            <h2 id="enrol-title">Ready to <span class="hl-tag">enrol?</span></h2>
+            <p class="cta-lead">Pick a program and our admissions team will get back to you within 24 hours.</p>
+            <dl class="enrol-contact">
+              <div><dt>Admissions</dt><dd><a href="mailto:admissions@astraj.com">admissions@astraj.com</a></dd></div>
+              <div><dt>Hours</dt><dd>Mon to Sat, 9 AM to 6 PM</dd></div>
+            </dl>
+          </div>
+
+          <div class="enrol-pick">
+            <fieldset>
+              <legend>Choose your program</legend>
+              <div class="enrol-opts">
+                <label class="enrol-opt">
+                  <input type="radio" name="enrol-program" value="web-development" data-name="Full-Stack Web Development" checked>
+                  <span class="enrol-radio" aria-hidden="true"></span>
+                  <span class="enrol-name">Full-Stack Web Development</span>
+                  <span class="enrol-meta">6 months &middot; Intermediate</span>
+                </label>
+                <label class="enrol-opt">
+                  <input type="radio" name="enrol-program" value="mobile-development" data-name="Mobile App Development">
+                  <span class="enrol-radio" aria-hidden="true"></span>
+                  <span class="enrol-name">Mobile App Development</span>
+                  <span class="enrol-meta">5 months &middot; Intermediate</span>
+                </label>
+                <label class="enrol-opt">
+                  <input type="radio" name="enrol-program" value="data-science" data-name="Data Science &amp; AI">
+                  <span class="enrol-radio" aria-hidden="true"></span>
+                  <span class="enrol-name">Data Science &amp; AI</span>
+                  <span class="enrol-meta">6 months &middot; Advanced</span>
+                </label>
+                <label class="enrol-opt">
+                  <input type="radio" name="enrol-program" value="ui-ux-design" data-name="UI/UX Design">
+                  <span class="enrol-radio" aria-hidden="true"></span>
+                  <span class="enrol-name">UI/UX Design</span>
+                  <span class="enrol-meta">4 months &middot; Beginner to Intermediate</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="enrol-actions">
+              <a href="contact.html?program=web-development" class="btn btn-primary enrol-go" data-enrol-go>
+                <span>Enrol in <b data-enrol-name>Full-Stack Web Development</b></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <p class="enrol-note">Prefer email? <a href="mailto:admissions@astraj.com?subject=Enrolment%3A%20Full-Stack%20Web%20Development" data-enrol-mail>Write to admissions</a>. Certification and job placement support are included in every program.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ Footer ============ -->

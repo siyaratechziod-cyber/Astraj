@@ -544,3 +544,49 @@
     });
   }
 })();
+
+/* Day 12: Programs enrolment picker (updates the enrol link and admissions email) */
+(function () {
+  var root = document.querySelector("[data-enrol]");
+  if (!root) return;
+
+  var go = root.querySelector("[data-enrol-go]");
+  var name = root.querySelector("[data-enrol-name]");
+  var mail = root.querySelector("[data-enrol-mail]");
+
+  function update(input) {
+    var label = input.getAttribute("data-name");
+    if (go) {
+      go.href = "contact.html?program=" + encodeURIComponent(input.value);
+      go.classList.remove("is-swap");
+      void go.offsetWidth;
+      go.classList.add("is-swap");
+    }
+    if (name) name.textContent = label;
+    if (mail) mail.href = "mailto:admissions@astraj.com?subject=" + encodeURIComponent("Enrolment: " + label);
+  }
+
+  root.addEventListener("change", function (e) {
+    if (e.target.name === "enrol-program") update(e.target);
+  });
+
+  /* Coming from a program's "Ask about this program" or a #program link: preselect it */
+  var hash = location.hash.replace("#", "").replace("-details", "");
+  var match = hash && root.querySelector('input[value="' + hash + '"]');
+  if (match) {
+    match.checked = true;
+    update(match);
+  }
+})();
+
+/* Day 12: "Ask about this program" links jump to enrolment with that program selected */
+(function () {
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("[data-enrol-pick]");
+    if (!link) return;
+    var input = document.querySelector('[data-enrol] input[value="' + link.getAttribute("data-enrol-pick") + '"]');
+    if (!input) return;
+    input.checked = true;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+})();
