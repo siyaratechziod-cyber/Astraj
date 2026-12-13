@@ -5687,3 +5687,637 @@ svg {
 .enrol-go svg {
   flex: none;
 }
+
+/* ==========================================================================
+   Day 13: Products page (hero, Business Management Suite showcase)
+   ========================================================================== */
+
+/* ---------- Hero: platforms card (shares the Programs hero layout) ---------- */
+.hero-apps {
+  width: 320px;
+}
+
+.ha-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.ha-row + .ha-row {
+  border-top: 1px solid var(--line);
+}
+
+.ha-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.ha-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ha-row b {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ha-row small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* ---------- Suite showcase ---------- */
+.suite-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.suite-demo {
+  min-width: 0;
+}
+
+/* Module tabs */
+.suite-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.suite-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.suite-tabs button {
+  position: relative;
+  flex: 1;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.suite-tabs button:hover {
+  color: var(--ink);
+}
+
+.suite-tabs button.is-active {
+  border-color: var(--violet-line);
+  background: var(--violet-soft);
+  color: var(--violet-text);
+}
+
+/* Thin timer line under the active tab while the preview plays */
+.suite-tabs button.is-active::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 3px;
+  height: 1px;
+  background: var(--violet);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.suite-demo.is-playing .suite-tabs button.is-active::after {
+  animation: suite-timer var(--suite-step, 4.5s) linear forwards;
+}
+
+@keyframes suite-timer {
+  to { transform: scaleX(1); }
+}
+
+.suite-tabs button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Window */
+.suite-window {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 10.5;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.suite-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  padding: 22px 24px 24px;
+}
+
+.suite-panel[hidden] {
+  display: none;
+}
+
+.suite-panel.is-active {
+  animation: reveal-in 0.5s var(--ease) both;
+}
+
+.sp-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.suite-panel i,
+.suite-panel b,
+.suite-panel em {
+  display: block;
+}
+
+/* Inventory: rows with stock level bars */
+.sp-table {
+  flex: 1;
+  display: grid;
+  align-content: space-between;
+  padding: 6px 0;
+}
+
+.sp-tr {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-tr:last-child {
+  border-bottom: 0;
+}
+
+.sp-tr i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+
+.sp-tr span {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.sp-tr b {
+  width: var(--w);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.sp-tr b.low {
+  background: var(--accent);
+  opacity: 1;
+}
+
+/* Accounting: ledger lines with in and out amounts */
+.sp-ledger {
+  flex: 1;
+  display: grid;
+  align-content: space-between;
+}
+
+.sp-ledger div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.sp-ledger i {
+  width: 42%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+
+.sp-ledger em {
+  width: 64px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.sp-ledger em.in {
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.sp-ledger em.out {
+  width: 48px;
+  background: var(--line-strong);
+}
+
+.sp-ledger .sp-total {
+  border-bottom: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.sp-total i {
+  width: 22%;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.sp-total em {
+  width: 88px;
+  background: var(--accent);
+}
+
+/* CRM: customer cards */
+.sp-people {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sp-people div {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-content: center;
+  column-gap: 12px;
+  row-gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.sp-people .av {
+  grid-row: span 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.sp-people i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+
+.sp-people i.short {
+  width: 55%;
+  background: var(--line);
+}
+
+.sp-people .hi {
+  border-color: var(--line-strong);
+}
+
+.sp-people .hi .av {
+  background: var(--accent);
+}
+
+/* Sales: reuse the Home bar chart, grown on show */
+.sp-bars {
+  flex: 1;
+}
+
+.suite-panel.is-active .sp-bars i {
+  animation: sp-grow 0.8s var(--ease) both;
+}
+
+.sp-bars i:nth-child(2) { animation-delay: 0.04s; }
+.sp-bars i:nth-child(3) { animation-delay: 0.08s; }
+.sp-bars i:nth-child(4) { animation-delay: 0.12s; }
+.sp-bars i:nth-child(5) { animation-delay: 0.16s; }
+.sp-bars i:nth-child(6) { animation-delay: 0.2s; }
+.sp-bars i:nth-child(7) { animation-delay: 0.24s; }
+
+@keyframes sp-grow {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+/* Analytics: line chart and donut */
+.sp-analytics {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 20px;
+  align-items: center;
+  min-height: 0;
+}
+
+.sp-line {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: visible;
+}
+
+.sp-line .grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.sp-line .area {
+  fill: var(--line);
+  opacity: 0.6;
+}
+
+.sp-line .stroke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 0;
+}
+
+.suite-panel.is-active .sp-line .stroke {
+  animation: sp-draw 1.2s var(--ease) both;
+}
+
+@keyframes sp-draw {
+  from { stroke-dashoffset: 400; }
+}
+
+.sp-donut {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.sp-donut circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.sp-donut .track {
+  stroke: var(--line);
+}
+
+.sp-donut .seg {
+  stroke: var(--accent);
+  stroke-dasharray: 64 100;
+  stroke-linecap: round;
+}
+
+.suite-panel.is-active .sp-donut .seg {
+  animation: sp-ring 1.2s var(--ease) both;
+}
+
+@keyframes sp-ring {
+  from { stroke-dasharray: 0 100; }
+}
+
+.suite-note {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Copy column */
+.suite-lead {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.suite-features {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.suite-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.suite-features li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.suite-stack {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.suite-stack p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+.suite-stack .pc-tags {
+  margin: 0;
+}
+
+.suite-cta {
+  margin-top: 32px;
+}
+
+.suite-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease);
+}
+
+.suite-cta:hover {
+  border-color: var(--violet-line);
+  color: var(--violet-text);
+}
+
+.suite-cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .products-hero .about-facts {
+    margin-top: 56px;
+  }
+
+  .suite-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .suite-tabs button {
+    flex: none;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .suite-window {
+    aspect-ratio: 4 / 3.6;
+    border-radius: 14px;
+  }
+
+  .suite-panel {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .sp-people {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .sp-people div {
+    padding: 8px 12px;
+  }
+
+  .sp-people .av {
+    width: 26px;
+    height: 26px;
+  }
+
+  .sp-people div {
+    grid-template-columns: 26px 1fr;
+  }
+
+  .sp-analytics {
+    grid-template-columns: 1fr 80px;
+  }
+
+  .sp-donut {
+    width: 80px;
+    height: 80px;
+  }
+
+  .suite-stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .suite-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suite-panel.is-active,
+  .suite-panel.is-active .sp-bars i,
+  .suite-panel.is-active .sp-line .stroke,
+  .suite-panel.is-active .sp-donut .seg {
+    animation: none;
+  }
+}
+
+/* Suite: product name above the description */
+.suite-name {
+  margin-bottom: 14px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+/* Phone: module tabs wrap onto two rows so every tab stays visible */
+@media (max-width: 560px) {
+  .suite-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 18px;
+  }
+
+  .suite-tabs button {
+    flex: 1 0 auto;
+  }
+}
+
+/* Analytics line: draw the full path whatever its rendered length */
+.sp-line .stroke {
+  stroke-dasharray: 100;
+}
+
+@keyframes sp-draw {
+  from { stroke-dashoffset: 100; }
+}
+
+/* Analytics line: reveal left to right with a clip instead of a dash (works with non-scaling strokes) */
+.sp-line .stroke {
+  stroke-dasharray: none;
+}
+
+.suite-panel.is-active .sp-line .stroke {
+  animation: none;
+}
+
+.suite-panel.is-active .sp-line {
+  animation: sp-wipe 1.2s var(--ease) both;
+}
+
+@keyframes sp-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suite-panel.is-active .sp-line {
+    animation: none;
+  }
+}

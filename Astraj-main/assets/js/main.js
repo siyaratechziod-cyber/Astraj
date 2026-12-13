@@ -590,3 +590,80 @@
     input.dispatchEvent(new Event("change", { bubbles: true }));
   });
 })();
+
+/* Day 13: Products, Business Management Suite module preview (tabs with gentle autoplay) */
+(function () {
+  var root = document.querySelector("[data-suite]");
+  if (!root) return;
+
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  var STEP = 4500;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var current = 0;
+  var timer = null;
+  var visible = false;
+  var userPicked = false;
+
+  root.style.setProperty("--suite-step", STEP / 1000 + "s");
+
+  function show(i, focus) {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, n) {
+      var on = n === current;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[n].hidden = !on;
+      panels[n].classList.toggle("is-active", on);
+    });
+    if (focus) tabs[current].focus();
+    restartTimerLine();
+  }
+
+  function restartTimerLine() {
+    if (!root.classList.contains("is-playing")) return;
+    root.classList.remove("is-playing");
+    void root.offsetWidth;
+    root.classList.add("is-playing");
+  }
+
+  function play() {
+    if (reduce || timer || !visible || userPicked) return;
+    root.classList.add("is-playing");
+    timer = setInterval(function () { show(current + 1); }, STEP);
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    root.classList.remove("is-playing");
+  }
+
+  tabs.forEach(function (t, n) {
+    t.addEventListener("click", function () { userPicked = true; stop(); show(n); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowRight" || k === "ArrowLeft" || k === "Home" || k === "End") {
+        e.preventDefault();
+        userPicked = true;
+        stop();
+        if (k === "ArrowRight") show(current + 1, true);
+        else if (k === "ArrowLeft") show(current - 1, true);
+        else if (k === "Home") show(0, true);
+        else show(tabs.length - 1, true);
+      }
+    });
+  });
+
+  /* Pause while the pointer is over the preview; only play while it is on screen */
+  root.addEventListener("pointerenter", stop);
+  root.addEventListener("pointerleave", play);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) play(); else stop();
+    }, { threshold: 0.4 }).observe(root);
+  }
+})();
