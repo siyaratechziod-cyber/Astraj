@@ -6321,3 +6321,439 @@ svg {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Day 14: Products page (Learning Management Platform, tech stack)
+   ========================================================================== */
+
+/* Flipped showcase: copy on the left, preview on the right */
+.suite-grid.is-flip {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+/* Video lessons */
+.lp-video {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.lp-player {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.lp-player .mock-progress {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+}
+
+.suite-panel.is-active .lp-player .mock-progress span {
+  animation: lp-progress 1.4s var(--ease) both;
+}
+
+@keyframes lp-progress {
+  from { width: 20%; }
+}
+
+.lp-video .mock-lessons {
+  justify-content: space-between;
+}
+
+/* Live classes */
+.lp-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+
+.suite-panel.is-active .lp-dot {
+  animation: lp-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes lp-blink {
+  50% { opacity: 0.25; }
+}
+
+.lp-room {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.lp-room div {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.lp-room .av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.lp-room .lp-host {
+  grid-row: span 2;
+  border-color: var(--line-strong);
+}
+
+.lp-room .lp-host .av {
+  width: 64px;
+  height: 64px;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent);
+}
+
+/* Assessments */
+.lp-quiz {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.lp-q {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line-strong);
+}
+
+.lp-q.short {
+  width: 60%;
+}
+
+.lp-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.lp-opts div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.lp-opts b {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.lp-opts i {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.lp-opts .pick {
+  border-color: var(--line-strong);
+}
+
+.lp-opts .pick b {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.lp-score {
+  margin-top: auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.lp-score span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.suite-panel.is-active .lp-score span {
+  animation: lp-progress 1.2s var(--ease) both;
+}
+
+/* Certificates */
+.lp-cert {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.lp-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(78%, 360px);
+  padding: 26px 28px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 6px var(--surface), inset 0 0 0 7px var(--line);
+}
+
+.lp-paper i {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.lp-paper .lp-t {
+  width: 40%;
+  background: var(--line-strong);
+}
+
+.lp-paper .lp-name {
+  width: 64%;
+  height: 12px;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.lp-paper .lp-line {
+  width: 80%;
+}
+
+.lp-paper .lp-line.short {
+  width: 56%;
+}
+
+.lp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.lp-foot i {
+  width: 30%;
+}
+
+.lp-seal {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+.suite-panel.is-active .lp-paper {
+  animation: lp-pop 0.6s var(--ease) both;
+}
+
+@keyframes lp-pop {
+  from { transform: translateY(10px) scale(0.97); opacity: 0; }
+}
+
+/* ---------- Tech stack ---------- */
+.stack {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.stack-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.stack-row:last-child {
+  border-bottom: 0;
+}
+
+.stack-row > * {
+  padding: 24px 28px;
+  transition: background 0.2s ease;
+}
+
+.stack-row > * + * {
+  border-left: 1px solid var(--line);
+}
+
+.stack-prod {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stack-prod span {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--subtle);
+}
+
+.stack-layer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.stack-cell b {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.stack-cell small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Hover a product column to light it up */
+.stack[data-col="1"] [data-col="1"],
+.stack[data-col="2"] [data-col="2"] {
+  background: var(--violet-soft);
+}
+
+.stack[data-col="1"] .stack-prod[data-col="1"] span,
+.stack[data-col="2"] .stack-prod[data-col="2"] span {
+  color: var(--violet-text);
+}
+
+.stack-note {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.stack-note a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.stack-note a:hover {
+  color: var(--violet-text);
+  text-decoration-color: var(--violet-line);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .suite-grid.is-flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Preview first on smaller screens, like the suite above */
+  .suite-grid.is-flip .suite-demo {
+    order: -1;
+  }
+
+  .stack-row {
+    grid-template-columns: 130px 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .lp-video {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-video .mock-lessons {
+    display: none;
+  }
+
+  .lp-opts {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .lp-opts div {
+    padding: 9px 12px;
+  }
+
+  .lp-room .lp-host .av {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stack {
+    border-radius: 16px;
+  }
+
+  .stack-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stack-row > .stack-layer,
+  .stack-headrow > span {
+    grid-column: 1 / -1;
+    padding: 12px 18px 0;
+    border-left: 0;
+  }
+
+  .stack-headrow > span {
+    display: none;
+  }
+
+  .stack-row > * {
+    padding: 14px 18px 18px;
+  }
+
+  .stack-row > .stack-layer + * {
+    border-left: 0;
+  }
+
+  .stack-cell b {
+    font-size: 1.2rem;
+  }
+
+  .stack-prod {
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suite-panel.is-active .lp-player .mock-progress span,
+  .suite-panel.is-active .lp-dot,
+  .suite-panel.is-active .lp-score span,
+  .suite-panel.is-active .lp-paper {
+    animation: none;
+  }
+}

@@ -593,8 +593,7 @@
 
 /* Day 13: Products, Business Management Suite module preview (tabs with gentle autoplay) */
 (function () {
-  var root = document.querySelector("[data-suite]");
-  if (!root) return;
+  document.querySelectorAll("[data-suite]").forEach(function (root) {
 
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
@@ -666,4 +665,19 @@
       if (visible) play(); else stop();
     }, { threshold: 0.4 }).observe(root);
   }
+  });
+})();
+
+/* Day 14: Products tech stack, highlight a product column on hover */
+(function () {
+  var stack = document.querySelector("[data-stack]");
+  if (!stack) return;
+  stack.addEventListener("pointerover", function (e) {
+    var cell = e.target.closest("[data-col]");
+    if (cell) stack.setAttribute("data-col", cell.getAttribute("data-col"));
+    else stack.removeAttribute("data-col");
+  });
+  stack.addEventListener("pointerleave", function () {
+    stack.removeAttribute("data-col");
+  });
 })();
