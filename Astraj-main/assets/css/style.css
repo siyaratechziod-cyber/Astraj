@@ -6757,3 +6757,361 @@ svg {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Day 15: Careers page (hero, internship programs, job placement services)
+   ========================================================================== */
+
+/* ---------- Hero: jump links card (shares the Products hero card) ---------- */
+.hero-paths .ha-row {
+  grid-template-columns: 36px 1fr 16px;
+  transition: color 0.2s ease;
+}
+
+.hero-paths .ha-icon,
+.hero-paths b {
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hp-go {
+  width: 16px;
+  height: 16px;
+  color: var(--subtle);
+  transition: color 0.2s ease, transform 0.3s var(--ease);
+}
+
+.hero-paths .ha-row:hover b,
+.hero-paths .ha-row:hover .ha-icon,
+.hero-paths .ha-row:hover .hp-go {
+  color: var(--violet-text);
+}
+
+.hero-paths .ha-row:hover .ha-icon {
+  border-color: var(--violet-line);
+}
+
+.hero-paths .ha-row:hover .hp-go {
+  transform: translateY(3px);
+}
+
+/* ---------- Internships: at a glance board ---------- */
+.intern-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-top: 56px;
+}
+
+.intern-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ib-cell {
+  min-width: 0;
+  padding: 28px;
+}
+
+.ib-cell + .ib-cell + .ib-cell {
+  border-left: 1px solid var(--line);
+}
+
+.ib-length {
+  grid-column: 1 / -1;
+  padding: 32px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ib-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ib-value {
+  margin-top: 12px;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.ib-length .ib-value {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.ib-value span {
+  color: var(--subtle);
+}
+
+.ib-note {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Six months: the first three filled, the rest open */
+.ib-months {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 36px;
+}
+
+.ib-months i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.ib-months .on i {
+  background: var(--accent);
+  box-shadow: none;
+  transform-origin: left;
+}
+
+.ib-months span {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Ten interns, seven with an offer */
+.ib-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.ib-people i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.ib-people .on {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+/* ---------- Job placement: four services ---------- */
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.place-card:hover {
+  border-color: var(--violet-line);
+}
+
+.pl-art {
+  width: 100%;
+  height: 178px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.place-card > div {
+  padding: 24px;
+}
+
+.place-card h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.place-card p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Line drawings: neutral strokes, one lime detail that turns violet on hover */
+.pl-art .ln,
+.pl-art .bx {
+  stroke: color-mix(in srgb, var(--subtle) 60%, var(--line-strong));
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease;
+}
+
+.pl-art .bx {
+  fill: var(--surface);
+}
+
+.pl-art .dash {
+  stroke-dasharray: 3 5;
+}
+
+.pl-art .hot {
+  stroke: var(--accent);
+}
+
+.pl-art .dt {
+  fill: var(--accent);
+  transition: fill 0.25s ease;
+}
+
+.place-card:hover .hot {
+  stroke: var(--violet);
+}
+
+.place-card:hover .dt {
+  fill: var(--violet);
+}
+
+.place-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.place-foot p {
+  color: var(--ink);
+}
+
+.place-foot p span {
+  color: var(--muted);
+}
+
+.place-foot p a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.place-foot p a:hover {
+  color: var(--violet-text);
+  text-decoration-color: var(--violet-line);
+}
+
+.place-foot .suite-cta {
+  flex: none;
+  margin-top: 0;
+}
+
+/* ---------- Draw-in when the board scrolls into view ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .intern-board.is-in .ib-months .on i {
+    animation: ib-grow 0.6s var(--ease) both;
+  }
+
+  .intern-board.is-in .ib-months .on:nth-child(1) i { animation-delay: 0.3s; }
+  .intern-board.is-in .ib-months .on:nth-child(2) i { animation-delay: 0.5s; }
+  .intern-board.is-in .ib-months .on:nth-child(3) i { animation-delay: 0.7s; }
+}
+
+@keyframes ib-grow {
+  from { transform: scaleX(0); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .careers-hero .about-facts {
+    margin-top: 56px;
+  }
+
+  .intern-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .place-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .intern-board {
+    border-radius: 16px;
+  }
+
+  .ib-cell,
+  .ib-length {
+    padding: 22px 18px;
+  }
+
+  .ib-value {
+    font-size: 1.2rem;
+  }
+
+  .ib-people {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .ib-people i {
+    width: 9px;
+    height: 9px;
+  }
+
+  .place-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Drawing beside the text so four cards stay short */
+  .place-card {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    align-items: stretch;
+    border-radius: 16px;
+  }
+
+  .pl-art {
+    height: 100%;
+    padding: 12px 8px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .place-card > div {
+    padding: 18px;
+  }
+
+  .place-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .place-foot p span {
+    display: block;
+    margin-top: 4px;
+  }
+}

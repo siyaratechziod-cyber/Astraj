@@ -80,6 +80,7 @@ Each day ends with one commit and a push to GitHub.
 - Real phone numbers (currently `+92 XXX XXXXXXX`)
 - Social media links (currently `#`)
 - Stats (500+ students, 95% placement, 50+ partners, 4.9/5) and testimonial names before going live
+- Careers claims before going live: 70% of interns receive full-time offers, paid internships with competitive stipends, interview calls within weeks of graduation
 - Logo file, if one exists
 
 ## Progress log
@@ -98,3 +99,4 @@ Each day ends with one commit and a push to GitHub.
 - Day 12: done. Programs enrolment call to action (program picker that updates the Enrol button and admissions email; "Ask about this program" links jump here with that program selected) and mobile pass (fixed detail cards and enrol picker overflowing on phone, checked at 390, 768 and 1440px)
 - Day 13: done. Products page hero (platforms card, facts strip) and Business Management Suite showcase (module preview with Inventory, Accounting, CRM, Sales and Analytics tabs that play on their own until clicked, features, tech stack, call to action)
 - Day 14: done. Products Learning Management Platform showcase (flipped layout, feature preview with Video lessons, Live classes, Assessments and Certificates tabs) and tech stack table (front end, back end and database for both products, column highlight, link to the Web Development program). Products page complete
+- Day 15: done. Careers page hero (jump links card, facts strip), internship programs (at a glance board with length, full-time offers and pay, what interns do, apply button) and job placement services (four illustrated cards: direct hiring, resume and portfolio, interview preparation, remote work). Checked at 390, 768 and 1440px in light and dark
