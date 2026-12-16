@@ -681,3 +681,36 @@
     stack.removeAttribute("data-col");
   });
 })();
+
+/* Day 16: Careers timeline, the line fills and steps light up while scrolling */
+(function () {
+  var path = document.querySelector("[data-path]");
+  if (!path) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var steps = Array.prototype.slice.call(path.querySelectorAll(".path-step"));
+  var queued = false;
+
+  function update() {
+    queued = false;
+    var mark = window.innerHeight * 0.6;
+    /* Read every position first, then write, so the page lays out only once */
+    var boxes = steps.map(function (s) { return s.getBoundingClientRect(); });
+    steps.forEach(function (s, i) {
+      var p = (mark - boxes[i].top) / boxes[i].height;
+      s.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
+      s.classList.toggle("is-reached", p >= 0);
+    });
+  }
+
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  path.classList.add("is-live");
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+})();

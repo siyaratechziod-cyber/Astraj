@@ -7115,3 +7115,158 @@ svg {
     margin-top: 4px;
   }
 }
+
+/* ==========================================================================
+   Day 16: Careers "Train, intern, get placed" timeline
+   Sticky heading on the left; the line on the right fills while scrolling.
+   Without JavaScript or with reduced motion every step shows as complete.
+   ========================================================================== */
+.path-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.path-head {
+  position: sticky;
+  top: calc(var(--header-h) + 48px);
+}
+
+/* Continuous underline: skipping the "g" left a stray speck at the start */
+.path-head .hl-tag {
+  text-decoration-skip-ink: none;
+}
+
+.path-lead {
+  max-width: 26rem;
+  margin-top: 24px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-step {
+  --p: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 88px;
+}
+
+.path-step:last-child {
+  padding-bottom: 0;
+}
+
+/* Line to the next step: neutral track with a lime fill on top */
+.path-step:not(:last-child)::before,
+.path-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 21px;
+  width: 2px;
+  background: var(--line);
+}
+
+.path-step:not(:last-child)::after {
+  background: var(--accent);
+  transform: scaleY(var(--p));
+  transform-origin: top;
+}
+
+.path-node {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.path-time {
+  padding-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.path-body h3 {
+  margin-top: 16px;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  letter-spacing: -0.045em;
+  transition: color 0.3s ease;
+}
+
+.path-body > p:not(.path-time) {
+  max-width: 30rem;
+  margin-top: 14px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.path-body .pc-tags {
+  margin: 20px 0 0;
+}
+
+/* Steps the line has not reached yet */
+.path.is-live .path-step:not(.is-reached) .path-node {
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.path.is-live .path-step:not(.is-reached) h3 {
+  color: var(--subtle);
+}
+
+@media (max-width: 960px) {
+  .path-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .path-head {
+    position: static;
+  }
+
+  .path-head h2 br {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .path-step {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 56px;
+  }
+
+  .path-node {
+    width: 36px;
+    height: 36px;
+  }
+
+  .path-step:not(:last-child)::before,
+  .path-step:not(:last-child)::after {
+    top: 36px;
+    left: 17px;
+  }
+
+  .path-time {
+    padding-top: 9px;
+  }
+}
