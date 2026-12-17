@@ -714,3 +714,91 @@
   window.addEventListener("resize", queue);
   update();
 })();
+
+/* Day 17: Careers success stories carousel (buttons, counter, progress, arrow keys) */
+(function () {
+  var root = document.querySelector("[data-carousel]");
+  if (!root) return;
+
+  var track = root.querySelector(".cs-track");
+  var slides = Array.prototype.slice.call(track.querySelectorAll(".cs-slide"));
+  var prev = root.querySelector("[data-cs-prev]");
+  var next = root.querySelector("[data-cs-next]");
+  var now = root.querySelector("[data-cs-now]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var current = -1;
+  var queued = false;
+
+  function maxScroll() {
+    return track.scrollWidth - track.clientWidth;
+  }
+
+  /* Where the track rests for each story (the last one lines up with the right edge) */
+  function restAt(i) {
+    return Math.min(slides[i].offsetLeft - slides[0].offsetLeft, maxScroll());
+  }
+
+  function update() {
+    queued = false;
+    var x = track.scrollLeft;
+    var best = 0;
+    slides.forEach(function (s, i) {
+      if (Math.abs(restAt(i) - x) < Math.abs(restAt(best) - x)) best = i;
+    });
+    root.style.setProperty("--pos", maxScroll() > 0 ? (x / maxScroll()).toFixed(3) : 0);
+    if (best === current) return;
+
+    current = best;
+    slides.forEach(function (s, i) {
+      s.classList.toggle("is-current", i === current);
+    });
+    now.textContent = current + 1;
+
+    /* A disabled button drops keyboard focus, so hand it to the other one first */
+    var atStart = current === 0;
+    var atEnd = current === slides.length - 1;
+    var focused = document.activeElement;
+    prev.disabled = atStart;
+    next.disabled = atEnd;
+    if (atStart && focused === prev) next.focus({ preventScroll: true });
+    if (atEnd && focused === next) prev.focus({ preventScroll: true });
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: restAt(i), behavior: reduce.matches ? "auto" : "smooth" });
+  }
+
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  prev.addEventListener("click", function () { go(current - 1); });
+  next.addEventListener("click", function () { go(current + 1); });
+
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(current + 1);
+    else if (e.key === "ArrowLeft") go(current - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else return;
+    e.preventDefault();
+  });
+
+  /* Clicking the story that peeks in at the side brings it into view */
+  slides.forEach(function (s, i) {
+    s.addEventListener("click", function (e) {
+      if (i === current) return;
+      e.preventDefault();
+      go(i);
+    });
+  });
+
+  track.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  root.querySelector(".cs-controls").hidden = false;
+  root.classList.add("is-ready");
+  update();
+})();

@@ -7270,3 +7270,270 @@ svg {
     padding-top: 9px;
   }
 }
+
+/* ==========================================================================
+   Day 17: Careers success stories carousel
+   A native scroll-snap row, so swipe and trackpad work without JavaScript;
+   main.js adds the buttons, counter, progress line and arrow keys.
+   ========================================================================== */
+.cs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cs-head .hl-tag {
+  white-space: nowrap;
+}
+
+.cs-controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-controls[hidden] {
+  display: none;
+}
+
+.cs-count {
+  margin-right: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cs-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.cs-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.cs-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-track:focus-visible {
+  outline-offset: 4px;
+  border-radius: 22px;
+}
+
+.cs-slide {
+  flex: 0 0 calc(100% - 140px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.cs-slide:last-child {
+  scroll-snap-align: end;
+}
+
+/* The story peeking in at the side: dimmed, and clickable to bring it in */
+.cs-slide > * {
+  transition: opacity 0.35s ease;
+}
+
+.is-ready .cs-slide:not(.is-current) {
+  cursor: pointer;
+}
+
+.is-ready .cs-slide:not(.is-current) > * {
+  opacity: 0.4;
+}
+
+.is-ready .cs-slide:not(.is-current):hover {
+  border-color: var(--violet-line);
+}
+
+.cs-quote {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  margin: 0;
+  padding: 44px 48px;
+}
+
+.cs-quote blockquote {
+  margin: 32px 0 40px;
+}
+
+.cs-quote blockquote p {
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.cs-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.cs-quote .story-stars {
+  margin-left: auto;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.cs-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 44px 32px;
+  border-left: 1px solid var(--line);
+}
+
+.cs-outcome {
+  margin-top: 14px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.cs-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.cs-link:hover {
+  color: var(--violet-text);
+  text-decoration-color: var(--violet-line);
+}
+
+/* Lime marker slides along the line with the scroll position */
+.cs-progress {
+  display: none;
+  height: 2px;
+  margin-top: 28px;
+  background: var(--line);
+}
+
+.is-ready .cs-progress {
+  display: block;
+}
+
+.cs-progress span {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  background: var(--accent);
+  transform: translateX(calc(var(--pos, 0) * 200%));
+}
+
+@media (max-width: 960px) {
+  .cs-track {
+    margin-top: 40px;
+  }
+
+  .cs-slide {
+    flex-basis: calc(100% - 64px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .cs-quote {
+    min-height: 0;
+    padding: 36px;
+  }
+
+  .cs-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 36px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .cs-outcome {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .cs-count {
+    margin-right: auto;
+  }
+
+  .cs-track {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .cs-slide {
+    flex-basis: calc(100% - 28px);
+    border-radius: 16px;
+  }
+
+  .cs-quote {
+    padding: 24px 20px;
+  }
+
+  .cs-quote blockquote {
+    margin: 24px 0 28px;
+  }
+
+  .cs-quote figcaption {
+    flex-wrap: wrap;
+  }
+
+  .cs-quote .person-role {
+    display: block;
+  }
+
+  .cs-quote .story-stars {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .cs-side {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .cs-outcome,
+  .cs-link {
+    margin-top: 6px;
+  }
+}
