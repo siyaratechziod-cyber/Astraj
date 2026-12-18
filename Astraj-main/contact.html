@@ -37,7 +37,7 @@
         <a href="programs.html">Programs</a>
         <a href="products.html">Products</a>
         <a href="careers.html">Careers</a>
-        <a href="contact.html" class="nav-contact-mobile">Contact us</a>
+        <a href="contact.html" class="nav-contact-mobile" aria-current="page">Contact us</a>
       </nav>
 
       <div class="nav-actions">
@@ -54,11 +54,130 @@
   </header>
 
   <main id="main">
-    <section class="page-hero grid-bg">
+    <section class="page-hero programs-hero contact-hero grid-bg">
       <div class="container">
         <p class="label"><span class="pulse"></span>Get In Touch</p>
-        <h1>Contact <span class="muted">Us.</span></h1>
+        <h1>Contact <span class="hl-tag">Us.</span></h1>
         <p class="lead">Have questions? We're here to help. Reach out to us and we'll respond within 24 hours.</p>
+      </div>
+    </section>
+
+    <!-- ============ Contact details and form (Day 18) ============ -->
+    <section class="section contact-section" aria-label="Contact details and message form">
+      <div class="container contact-layout">
+        <!-- Info cards -->
+        <div class="contact-info" data-reveal>
+          <div class="ci-card">
+            <span class="ha-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div>
+              <h2 class="ib-label">Visit us</h2>
+              <p class="ci-main">Jutial Road, Gilgit</p>
+              <p class="ci-sub">Gilgit-Baltistan, Pakistan</p>
+            </div>
+          </div>
+
+          <div class="ci-card">
+            <span class="ha-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div>
+              <h2 class="ib-label">Email us</h2>
+              <ul class="ci-mails">
+                <li><a href="mailto:info@astraj.com">info@astraj.com</a><span>General questions</span></li>
+                <li><a href="mailto:admissions@astraj.com">admissions@astraj.com</a><span>Programs and enrolment</span></li>
+                <li><a href="mailto:careers@astraj.com">careers@astraj.com</a><span>Internships and placement</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ci-card">
+            <span class="ha-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <h2 class="ib-label">Office hours</h2>
+              <p class="ci-main">Monday to Saturday</p>
+              <p class="ci-sub">9 AM to 6 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-card" data-reveal>
+          <form class="contact-form" id="contactForm" novalidate data-contact>
+            <h2 class="cf-title">Send us a message</h2>
+            <p class="cf-intro">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with a star</span> are required.</p>
+
+            <div class="cf-row">
+              <div class="field">
+                <label for="cf-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="cf-name-err">
+                <p class="field-err" id="cf-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="cf-email-err">
+                <p class="field-err" id="cf-email-err"></p>
+              </div>
+            </div>
+
+            <div class="cf-row">
+              <div class="field">
+                <label for="cf-phone">Phone <span class="opt">Optional</span></label>
+                <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+92" aria-describedby="cf-phone-err">
+                <p class="field-err" id="cf-phone-err"></p>
+              </div>
+              <div class="field">
+                <label for="cf-interest">Interested in <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="cf-interest" name="interest" required aria-describedby="cf-interest-err">
+                    <option value="">Choose a topic</option>
+                    <optgroup label="Programs">
+                      <option value="web-development">Full-Stack Web Development</option>
+                      <option value="mobile-development">Mobile App Development</option>
+                      <option value="data-science">Data Science &amp; AI</option>
+                      <option value="ui-ux-design">UI/UX Design</option>
+                    </optgroup>
+                    <optgroup label="Products">
+                      <option value="business-suite">Business Management Suite</option>
+                      <option value="learning-platform">Learning Management Platform</option>
+                    </optgroup>
+                    <optgroup label="Careers">
+                      <option value="internship">Internship Programs</option>
+                      <option value="job-placement">Job Placement</option>
+                    </optgroup>
+                    <optgroup label="Other">
+                      <option value="general">General question</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <p class="field-err" id="cf-interest-err"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="cf-message" name="message" rows="6" required maxlength="1000" aria-describedby="cf-message-err cf-count"></textarea>
+              <div class="field-foot">
+                <p class="field-err" id="cf-message-err"></p>
+                <p class="cf-count" id="cf-count"><span data-count-now>0</span> / 1000</p>
+              </div>
+            </div>
+
+            <div class="cf-actions">
+              <button type="submit" class="btn btn-primary cf-submit">Send message
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p class="cf-note">Opens your email app with the message ready to send to <a href="mailto:info@astraj.com" data-cf-to>info@astraj.com</a>.</p>
+            </div>
+            <p class="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Shown after a valid submit -->
+          <div class="cf-done" tabindex="-1" hidden data-cf-done>
+            <span class="cf-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2 class="cf-title">Your message is ready</h2>
+            <p>Your email app should now be open with the message addressed to <b data-cf-done-to>info@astraj.com</b>. Press send there and we'll reply within 24 hours.</p>
+            <p class="cf-done-help">Email app didn't open? Write to <a href="mailto:info@astraj.com" data-cf-done-link>info@astraj.com</a> directly.</p>
+            <button type="button" class="btn btn-secondary" data-cf-again>Edit the message</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>

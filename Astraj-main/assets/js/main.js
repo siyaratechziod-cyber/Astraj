@@ -802,3 +802,140 @@
   root.classList.add("is-ready");
   update();
 })();
+
+/* Day 18: Contact form, validation and a ready-made email (front end only, nothing is stored) */
+(function () {
+  var form = document.querySelector("[data-contact]");
+  if (!form) return;
+
+  var done = document.querySelector("[data-cf-done]");
+  var status = form.querySelector(".cf-status");
+  var toLink = form.querySelector("[data-cf-to]");
+  var count = form.querySelector("[data-count-now]");
+  var f = {
+    name: form.elements.name,
+    email: form.elements.email,
+    phone: form.elements.phone,
+    interest: form.elements.interest,
+    message: form.elements.message
+  };
+
+  /* Each topic goes to the inbox that handles it */
+  var inboxFor = function (topic) {
+    if (/^(web|mobile|data|ui)/.test(topic)) return "admissions@astraj.com";
+    if (topic === "internship" || topic === "job-placement") return "careers@astraj.com";
+    return "info@astraj.com";
+  };
+
+  var rules = {
+    name: function (v) {
+      if (!v) return "Please enter your name.";
+      if (v.length < 2) return "Please enter your full name.";
+    },
+    email: function (v) {
+      if (!v) return "Please enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter an email like name@example.com.";
+    },
+    phone: function (v) {
+      if (!v) return;
+      var digits = v.replace(/\D/g, "");
+      if (!/^\+?[\d\s()-]+$/.test(v) || digits.length < 10 || digits.length > 15) {
+        return "Please enter a phone number with 10 to 15 digits, or leave it empty.";
+      }
+    },
+    interest: function (v) {
+      if (!v) return "Please choose what you're interested in.";
+    },
+    message: function (v) {
+      if (!v) return "Please write a message.";
+      if (v.length < 10) return "Please add a little more detail (at least 10 characters).";
+    }
+  };
+
+  function check(key) {
+    var el = f[key];
+    var msg = rules[key](el.value.trim()) || "";
+    var err = document.getElementById(el.id + "-err");
+    err.textContent = msg;
+    if (msg) el.setAttribute("aria-invalid", "true");
+    else el.removeAttribute("aria-invalid");
+    if (!form.querySelector("[aria-invalid]")) status.textContent = "";
+    return !msg;
+  }
+
+  /* Check a field when the visitor leaves it, and again as they fix it */
+  Object.keys(f).forEach(function (key) {
+    var el = f[key];
+    el.addEventListener("blur", function () {
+      if (el.value.trim() || el.hasAttribute("aria-invalid")) check(key);
+    });
+    el.addEventListener(key === "interest" ? "change" : "input", function () {
+      if (el.hasAttribute("aria-invalid")) check(key);
+    });
+  });
+
+  function updateInbox() {
+    var to = inboxFor(f.interest.value);
+    toLink.textContent = to;
+    toLink.href = "mailto:" + to;
+  }
+  f.interest.addEventListener("change", updateInbox);
+
+  function updateCount() {
+    var n = f.message.value.length;
+    count.textContent = n;
+    count.parentNode.classList.toggle("is-near", n > 900);
+  }
+  f.message.addEventListener("input", updateCount);
+
+  /* Arriving from "Ask about this product", "Apply", etc.: preselect that topic */
+  var params = new URLSearchParams(location.search);
+  var pre = params.get("program") || params.get("product") || params.get("career");
+  if (pre && f.interest.querySelector('option[value="' + pre.replace(/[^a-z-]/g, "") + '"]')) {
+    f.interest.value = pre;
+  }
+  updateInbox();
+  updateCount();
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var bad = Object.keys(f).filter(function (key) { return !check(key); });
+    if (bad.length) {
+      status.textContent = bad.length === 1
+        ? "Please fix the highlighted field."
+        : "Please fix the " + bad.length + " highlighted fields.";
+      f[bad[0]].focus();
+      return;
+    }
+    status.textContent = "";
+
+    var topic = f.interest.options[f.interest.selectedIndex].text;
+    var to = inboxFor(f.interest.value);
+    var body = [
+      f.message.value.trim(),
+      "",
+      "Name: " + f.name.value.trim(),
+      "Email: " + f.email.value.trim(),
+      f.phone.value.trim() ? "Phone: " + f.phone.value.trim() : "",
+      "Interested in: " + topic
+    ].filter(function (line, i) { return line || i === 1; }).join("\n");
+
+    window.location.href = "mailto:" + to +
+      "?subject=" + encodeURIComponent("Website enquiry: " + topic) +
+      "&body=" + encodeURIComponent(body);
+
+    done.querySelector("[data-cf-done-to]").textContent = to;
+    var link = done.querySelector("[data-cf-done-link]");
+    link.textContent = to;
+    link.href = "mailto:" + to;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+
+  done.querySelector("[data-cf-again]").addEventListener("click", function () {
+    done.hidden = true;
+    form.hidden = false;
+    f.message.focus();
+  });
+})();

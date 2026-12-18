@@ -77,7 +77,8 @@ Each day ends with one commit and a push to GitHub.
 
 ## Items to confirm with Astraj
 
-- Real phone numbers (currently `+92 XXX XXXXXXX`)
+- Real phone numbers (left off the Contact page until confirmed; old site had `+92 XXX XXXXXXX`)
+- Contact form destination: it currently opens the visitor's email app addressed to admissions@, careers@ or info@ by topic. A form service would be needed to send from the page itself
 - Social media links (currently `#`)
 - Stats (500+ students, 95% placement, 50+ partners, 4.9/5) and testimonial names before going live
 - Careers claims before going live: 70% of interns receive full-time offers, paid internships with competitive stipends, interview calls within weeks of graduation
@@ -102,3 +103,4 @@ Each day ends with one commit and a push to GitHub.
 - Day 15: done. Careers page hero (jump links card, facts strip), internship programs (at a glance board with length, full-time offers and pay, what interns do, apply button) and job placement services (four illustrated cards: direct hiring, resume and portfolio, interview preparation, remote work). Checked at 390, 768 and 1440px in light and dark
 - Day 16: done. Careers "Train, intern, get placed" timeline (sticky heading with enrol button, three steps with duration, details and links, line that fills while scrolling, complete state for reduced motion). Checked at 390, 768 and 1440px in light and dark
 - Day 17: done. Careers success stories carousel (three stories with outcome and related program, next story peeking in, swipe, previous and next buttons, arrow keys, counter and progress line, no autoplay). Checked at 390, 768, 1024 and 1440px in light and dark. Careers page complete
+- Day 18: done. Contact page info cards (address, three inboxes with what each handles, office hours) and message form (name, email, optional phone, "interested in" dropdown with programs, products and careers, message with counter), inline validation, topic preselected from "Ask about" and "Apply" links, and a ready-made email to the right inbox. Checked at 390, 768 and 1440px in light and dark
