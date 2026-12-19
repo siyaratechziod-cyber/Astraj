@@ -8070,3 +8070,130 @@ svg {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Light theme refresh: crisp and confident instead of flat
+   - clearer layers: white cards with a soft shadow on a cool grey page
+   - darker text, and the grey half of headlines as an ink-to-grey gradient
+   - a stronger lime so underlines and marks read as intentional
+   - black anchors: the footer and the Home "70%" card
+   Dark mode is unchanged. No colour blocks: depth comes from neutrals.
+   ========================================================================== */
+[data-theme="light"] {
+  --bg: #f4f4f5;
+  --surface: #ffffff;
+  --surface-2: #ececee;
+  --ink: #09090b;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --accent: #96d20c;
+  --grid-line: rgba(9, 9, 11, 0.055);
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 6px 20px -8px rgba(9, 9, 11, 0.09);
+  --shadow-lift: 0 2px 4px rgba(9, 9, 11, 0.05), 0 18px 36px -14px rgba(9, 9, 11, 0.16);
+}
+
+/* ---------- Cards and panels: white, crisp border, soft shadow ---------- */
+[data-theme="light"] :is(
+  .card, .pillar, .showcase-panels, .product, .features, .stories, .cta-band,
+  .hero-visual, .level-meter, .program-card, .detail, .included, .cmp-scroll,
+  .mvv, .reasons-display, .story-step, .suite-window, .stack, .intern-board,
+  .place-card, .cs-slide, .ci-card, .contact-card, .about-facts
+) {
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .about-facts {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+[data-theme="light"] .about-facts > div {
+  padding-left: 24px;
+}
+
+[data-theme="light"] .suite-window {
+  background: var(--surface);
+}
+
+/* Cards that respond to the pointer lift a little further */
+@media (hover: hover) {
+  [data-theme="light"] :is(.pillar, .product, .program-card, .place-card, .story-step, .ci-card):hover {
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+[data-theme="light"] :is(.btn-secondary, .icon-btn, .suite-tabs, .label-num, .pc-tags li, .filter-bar) {
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .btn-secondary,
+[data-theme="light"] .icon-btn {
+  background: var(--surface);
+}
+
+/* ---------- Type: darker body text, gradient on the grey half of headlines ---------- */
+[data-theme="light"] :is(h1, h2) .muted {
+  background: linear-gradient(90deg, #3f3f46 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-theme="light"] .hl-tag {
+  text-decoration-thickness: 0.12em;
+}
+
+/* ---------- Page tops: a clean white light from above over the grid ---------- */
+[data-theme="light"] :is(.hero, .page-hero) {
+  background: radial-gradient(ellipse 80% 70% at 50% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+[data-theme="light"] .site-header {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+[data-theme="light"] .site-header.is-scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Black anchors: footer on every page, the Home 70% card ---------- */
+[data-theme="light"] .site-footer,
+[data-theme="light"] .card-accent {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #171717;
+  --ink: #f5f5f5;
+  --muted: #a1a1a1;
+  --subtle: #8a8a8a;
+  --line: #262626;
+  --line-strong: #333333;
+  --accent: #d4ff3a;
+  --violet-text: #a796ff;
+  --violet-line: rgba(160, 140, 255, 0.45);
+  --violet-soft: rgba(140, 120, 255, 0.12);
+  color-scheme: dark;
+  background: #0a0a0a;
+  color: var(--ink);
+}
+
+[data-theme="light"] .site-footer {
+  margin-top: 128px;
+  border-top: 0;
+}
+
+[data-theme="light"] .card-accent {
+  border-color: #0a0a0a;
+  box-shadow: var(--shadow-lift);
+}
+
+/* Nothing above the footer needs extra space now that it is a solid block */
+[data-theme="light"] main > .section:last-child {
+  padding-bottom: 8px;
+}
