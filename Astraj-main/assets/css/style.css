@@ -7955,3 +7955,118 @@ svg {
     border-radius: 16px;
   }
 }
+
+/* ==========================================================================
+   Day 19: Motion and hover polish across the site
+   ========================================================================== */
+
+/* ---------- Home hero entrance (same rise as the inner pages) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *,
+  .hero-visual {
+    opacity: 0;
+    animation: about-rise 0.8s var(--ease) forwards;
+  }
+
+  .hero-copy h1 { animation-delay: 0.08s; }
+  .hero-copy .lead { animation-delay: 0.18s; }
+  .hero-copy .hero-cta { animation-delay: 0.28s; }
+  .hero-visual { animation-delay: 0.2s; }
+
+  /* Groups of up to six items arrive one after another */
+  .reveal-on [data-reveal-group].is-in > :nth-child(5) { animation-delay: 0.4s; }
+  .reveal-on [data-reveal-group].is-in > :nth-child(6) { animation-delay: 0.5s; }
+}
+
+/* ---------- Press feedback on every button ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .icon-btn {
+    transition-property: background-color, border-color, color, opacity, transform;
+  }
+
+  .btn:active,
+  .icon-btn:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ---------- Hover states that were missing ---------- */
+@media (hover: hover) {
+  /* Logo: the small status dot turns violet */
+  .logo-mark::after {
+    transition: background-color 0.2s ease;
+  }
+
+  .logo:hover .logo-mark::after {
+    background: var(--violet);
+  }
+
+  /* Comparison "Show differences only" switch */
+  .cmp-switch:hover .cmp-track {
+    border-color: var(--violet-line);
+  }
+
+  .cmp-switch:hover .cmp-track span {
+    background: var(--violet-text);
+  }
+
+  .cmp-switch:hover input:checked + .cmp-track span {
+    background: #fff;
+  }
+
+  /* Solid violet buttons: dim slightly, like the other solid buttons */
+  .cf-submit:hover {
+    opacity: 0.88;
+  }
+}
+
+/* Keyboard focus for the switch (its input is visually hidden) */
+.cmp-switch input:focus-visible + .cmp-track {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* Touch screens: no sticky hover on cards after a tap */
+@media (hover: none) {
+  .place-card:hover {
+    border-color: var(--line);
+  }
+
+  .place-card:hover .hot {
+    stroke: var(--accent);
+  }
+
+  .place-card:hover .dt {
+    fill: var(--accent);
+  }
+}
+
+/* ---------- Reduced motion: one safety net for the whole site ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Printing: show content that is waiting for its scroll reveal ---------- */
+@media print {
+  .reveal-on [data-reveal],
+  .reveal-on [data-reveal-group] > *,
+  .hero-copy > *,
+  .hero-visual {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .site-header,
+  .hero-bg {
+    display: none;
+  }
+}
