@@ -242,6 +242,7 @@ svg {
   top: 0;
   z-index: 100;
   height: var(--header-h);
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
@@ -775,6 +776,7 @@ svg {
   text-align: center;
   color: transparent;
   -webkit-text-stroke: 1px var(--line-strong);
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -1593,7 +1595,9 @@ svg {
   letter-spacing: -0.06em;
   line-height: 1;
   color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--secondary) 35%, transparent);
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -1752,6 +1756,7 @@ svg {
   }
 
   .showcase-tab.is-active {
+    border-color: var(--line);
     border-color: color-mix(in srgb, var(--secondary) 45%, var(--line));
   }
 
@@ -1879,10 +1884,12 @@ svg {
 
 /* Programs: outlined number in a neutral tone so it stays visible on light */
 #programs .sp-bignum {
+  -webkit-text-stroke: 1px var(--line-strong);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 [data-theme="dark"] #programs .sp-bignum {
+  -webkit-text-stroke: 1px var(--line-strong);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
@@ -2129,6 +2136,7 @@ svg {
 }
 
 #programs .showcase-tab.is-active {
+  border-color: var(--line);
   border-color: color-mix(in srgb, var(--violet) 22%, var(--line));
 }
 
@@ -3545,6 +3553,7 @@ svg {
   line-height: 0.95;
   letter-spacing: -0.06em;
   color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 35%, transparent);
   background: linear-gradient(90deg, var(--ink) 0 50%, transparent 50% 100%);
   background-size: 200% 100%;
@@ -4245,6 +4254,7 @@ svg {
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -5091,6 +5101,7 @@ svg {
   font-weight: 500;
   color: var(--ink);
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -6958,6 +6969,7 @@ svg {
 /* Line drawings: neutral strokes, one lime detail that turns violet on hover */
 .pl-art .ln,
 .pl-art .bx {
+  stroke: var(--line-strong);
   stroke: color-mix(in srgb, var(--subtle) 60%, var(--line-strong));
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
@@ -8157,6 +8169,7 @@ svg {
 }
 
 [data-theme="light"] .site-header {
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 78%, transparent);
 }
 
@@ -8208,4 +8221,35 @@ svg {
   outline: 2px solid var(--violet);
   outline-offset: 8px;
   border-radius: 8px;
+}
+
+/* ==========================================================================
+   Day 22: Cross-browser fallbacks
+   ========================================================================== */
+
+/* Enrolment picker: focus ring for browsers without :has() (Firefox before 121) */
+.enrol-opt input:focus-visible + .enrol-radio {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+@supports selector(:has(*)) {
+  .enrol-opt input:focus-visible + .enrol-radio {
+    outline: none;
+  }
+}
+
+/* Day 22: Larger tap areas on touch screens (layout unchanged) */
+@media (pointer: coarse) {
+  .site-footer ul a,
+  .card-head a,
+  .ci-mails a,
+  .step-link,
+  .cmp-link,
+  .detail-link,
+  .pc-link,
+  .cmp-switch {
+    padding-block: 4px;
+    margin-block: -4px;
+  }
 }
