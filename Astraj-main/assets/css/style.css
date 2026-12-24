@@ -8253,3 +8253,70 @@ svg {
     margin-block: -4px;
   }
 }
+
+/* Day 23: 404 page */
+.nf {
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
+  padding: 96px 0;
+}
+
+.nf .container { width: 100%; }
+
+.nf h1 {
+  max-width: 14ch;
+  margin-top: 28px;
+  font-size: clamp(2.75rem, 7.4vw, 6.25rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.nf .lead {
+  max-width: 34rem;
+  margin-top: 28px;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.nf-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 64px;
+}
+
+.nf-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nf-links span { font-weight: 600; color: var(--ink); }
+.nf-links small { font-size: 0.875rem; color: var(--muted); }
+
+.nf-links a:hover { border-color: var(--violet-line); transform: translateY(-2px); }
+.nf-links a:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+
+[data-theme="light"] .nf-links a { box-shadow: var(--shadow-card); }
+
+@media (max-width: 860px) {
+  .nf-links { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .nf { padding: 64px 0; }
+  .nf-links { grid-template-columns: 1fr; margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-links a { transition: none; }
+  .nf-links a:hover { transform: none; }
+}
