@@ -37,7 +37,42 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      if (!open) return;
+
+      if (e.key === "Escape") {
+        var inside = navLinks.contains(document.activeElement);
+        setMenu(false);
+        if (inside) menuBtn.focus();
+        return;
+      }
+
+      if (e.key !== "Tab") return;
+
+      // The links sit before the button in the page, so steer Tab through them while the menu is open
+      var links = navLinks.querySelectorAll("a");
+      var first = links[0];
+      var last = links[links.length - 1];
+      var el = document.activeElement;
+
+      if (!e.shiftKey && el === menuBtn) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && el === first) {
+        e.preventDefault();
+        menuBtn.focus();
+      } else if (!e.shiftKey && el === last) {
+        // Close the menu and carry on to the first control after the header
+        e.preventDefault();
+        setMenu(false);
+        var all = document.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex='-1'])");
+        for (var i = 0; i < all.length; i++) {
+          if (!all[i].closest(".site-header") && all[i].offsetParent !== null && !all[i].classList.contains("skip-link")) {
+            all[i].focus();
+            break;
+          }
+        }
+      }
     });
 
     document.addEventListener("click", function (e) {
