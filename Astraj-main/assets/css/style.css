@@ -7146,11 +7146,6 @@ svg {
   top: calc(var(--header-h) + 48px);
 }
 
-/* Continuous underline: skipping the "g" left a stray speck at the start */
-.path-head .hl-tag {
-  text-decoration-skip-ink: none;
-}
-
 .path-lead {
   max-width: 26rem;
   margin-top: 24px;
@@ -8323,3 +8318,21 @@ svg {
 
 /* Day 24: keep the table's hidden screen-reader labels inside its scroll box, so the page never widens on phones */
 .cmp-scroll { position: relative; }
+
+/* Day 26: Polish pass */
+/* One solid underline under highlighted words; skipping letters such as g and y broke it into pieces */
+.hl-tag {
+  text-decoration-skip-ink: none;
+}
+
+/* Even line lengths in headings, so a single word is not left alone on the last line (ignored by older browsers) */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Keep a hyphenated word on one line, e.g. "cutting-edge" in headings */
+.nowrap {
+  white-space: nowrap;
+}
